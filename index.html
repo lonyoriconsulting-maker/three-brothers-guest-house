@@ -136,9 +136,6 @@ function viewAdvisor(){
   <div class="card"><div style="display:flex;justify-content:space-between;"><b>1. What to Purchase Today</b><b>TZS ${tot.toLocaleString()}</b></div>
     ${low.length?low.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;"><span>${i.name} (Stock: ${i.qty})</span><b>Buy +${i.buy} (~${i.est.toLocaleString()})</b></div>`).join(''):'<p style="color:#1f7a4c;font-weight:700;">✓ All cold drinks &amp; supplies stocked.</p>'}
     <a class="btn block" style="margin-top:8px;" href="https://wa.me/?text=${encodeURIComponent('Habari, Three Brothers Guest House (Mazimbu, near Ipo Ipo) order:\n'+list)}">📲 Send Order via WhatsApp</a></div>
-  /* JS_SLOT_6 */`;
-}
-
   <div class="card"><b>2. Daily Savings &amp; Float Split</b><div class="grid3" style="text-align:center;margin-top:8px;">
     <div style="background:#EBF2F8;padding:8px;border-radius:8px;"><small>SAVE (${DB.savePct}%)</small><br><b>TZS ${save.toLocaleString()}</b></div>
     <div style="background:#FDF3E7;padding:8px;border-radius:8px;"><small>RESTOCK</small><br><b>TZS ${rsv.toLocaleString()}</b></div>
