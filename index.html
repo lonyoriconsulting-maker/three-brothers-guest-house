@@ -106,8 +106,25 @@ small.hint{display:block;color:#8a8f80;font-size:11px;margin-top:4px}
 nav#bottomnav button{opacity:1 !important;transition:none !important;-webkit-tap-highlight-color:transparent;}
 nav#bottomnav button:active,nav#bottomnav button:focus,nav#bottomnav button:hover{opacity:1 !important;color:#E4B15A !important;}
 nav#bottomnav svg{opacity:1 !important;stroke:currentColor !important;flex-shrink:0;}
+</style><style>
+nav#bottomnav button, nav#bottomnav button svg, .fab, .calcFab, button, a.btn {
+  opacity: 1 !important; -webkit-tap-highlight-color: transparent !important;
+}
+nav#bottomnav svg { stroke-width: 2.2 !important; flex-shrink: 0; }
+#pinGate { position:fixed; inset:0; background:#16382C; color:#FBF7EE; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
+#pinGate.unlocked { display:none !important; }
 </style></head>
 <body>
+<div id="pinGate">
+  <div style="max-width:340px;width:100%;background:#1e493a;padding:24px;border-radius:16px;text-align:center;border:1px solid #C9962C;">
+    <div style="font-size:11px;letter-spacing:1.2px;color:#E4B15A;font-weight:700;">PRIVATE OPERATIONS PORTAL</div>
+    <h2 style="margin:8px 0 4px;font-size:20px;color:#fff;">Three Brothers Guest House</h2>
+    <p style="font-size:13.5px;color:#d6e2dc;margin:0 0 16px;">Mazimbu, Morogoro · Authorized Access Only</p>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" style="width:100%;padding:12px;font-size:18px;text-align:center;border-radius:10px;border:1px solid #C9962C;margin-bottom:12px;">
+    <button onclick="checkPin()" style="width:100%;padding:12px;background:#C9962C;color:#16382C;font-weight:800;border:none;border-radius:10px;font-size:15px;">Unlock System</button>
+    <p id="pinErr" style="color:#ffb4a2;font-size:13px;margin:10px 0 0;"></p>
+  </div>
+</div>
 
 <div id="splash">
   <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#16382C"/><polygon points="256,120 356,260 156,260" fill="#C9962C"/><polygon points="150,180 230,300 70,300" fill="#E4B15A" opacity="0.92"/><polygon points="362,180 442,300 282,300" fill="#E4B15A" opacity="0.92"/><rect x="120" y="300" width="272" height="96" rx="10" fill="#FBF7EE"/><rect x="230" y="330" width="52" height="66" rx="4" fill="#16382C"/></svg>
