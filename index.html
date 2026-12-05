@@ -166,7 +166,7 @@ nav#bottomnav svg { stroke-width: 2.2 !important; flex-shrink: 0; }
     </div>
   </div>
 </div>
-<div id="splash">
+<div id="splash" style="display:none;">
   <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0F2942"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C87D32" stroke-width="10" opacity="0.5"/><polygon points="256,96 364,232 148,232" fill="#C87D32"/><polygon points="148,162 232,268 64,268" fill="#E6A15C" opacity="0.92"/><polygon points="364,162 448,268 280,268" fill="#E6A15C" opacity="0.92"/><rect x="116" y="274" width="280" height="122" rx="14" fill="#FAF8F5"/><path d="M226,396 v-66 a30,30 0 0 1 60,0 v66 z" fill="#0F2942"/></svg>
   <div class="tag">Three Brothers Guest House</div>
   <div class="sub">Mazimbu, Morogoro &middot; loading&hellip;</div>
@@ -1002,7 +1002,7 @@ if(localStorage.getItem('tb_unlocked')==='1'){ document.addEventListener('DOMCon
   await loadAll();
   setView('dashboard');
   if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); if(window.caches){ caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))); } }
-  setTimeout(()=>{ document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(),400); },600);
+  setTimeout(()=>{ document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(),400); },0);
 })();
 </script>
 </body>
