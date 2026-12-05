@@ -102,7 +102,11 @@ small.hint{display:block;color:#8a8f80;font-size:11px;margin-top:4px}
 .chip{font-size:11px;background:var(--sage);padding:3px 8px;border-radius:99px}
 .noalc{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#e4f0e6;color:var(--ok);padding:3px 8px;border-radius:99px;font-weight:700}
 </style>
-</head>
+<style>
+nav#bottomnav button{opacity:1 !important;transition:none !important;-webkit-tap-highlight-color:transparent;}
+nav#bottomnav button:active,nav#bottomnav button:focus,nav#bottomnav button:hover{opacity:1 !important;color:#E4B15A !important;}
+nav#bottomnav svg{opacity:1 !important;stroke:currentColor !important;flex-shrink:0;}
+</style></head>
 <body>
 
 <div id="splash">
@@ -207,8 +211,10 @@ const GUEST_ROOM_NUMBERS=[2,3,4,5,6,7,8,9,21,22,23];
 async function seedIfEmpty(){
   const rooms=await dbGetAll('rooms');
   if(rooms.length===0){
+    const FIXED_RATES={2:15000,3:15000,5:15000,7:15000,22:15000,23:15000,4:20000,6:20000,8:20000,9:20000,21:20000};
     for(const n of GUEST_ROOM_NUMBERS){
-      await dbAdd('rooms',{number:n,type:'Standard',rate:0,status:'vacant',isStaff:false});
+      const rRate=FIXED_RATES[n]||15000;
+      await dbAdd('rooms',{number:n,type:rRate>=20000?'Deluxe':'Standard',rate:rRate,status:'vacant',isStaff:false});
     }
     await dbAdd('rooms',{number:'Staff',type:'Staff Room',rate:0,status:'occupied',isStaff:true});
   }
@@ -364,6 +370,14 @@ async function saveRoom(id){
     rate:+document.getElementById('f_rate').value, status:document.getElementById('f_status').value };
   if(id) obj.id=id;
   await dbPut('rooms',obj);
+  const RATE_MAP={2:15000,3:15000,5:15000,7:15000,22:15000,23:15000,4:20000,6:20000,8:20000,9:20000,21:20000};
+  for(const rm of await dbGetAll('rooms')){
+    if(!rm.isStaff && RATE_MAP[rm.number] && Number(rm.rate||0)===0){
+      rm.rate=RATE_MAP[rm.number];
+      rm.type=rm.rate>=20000?'Deluxe':'Standard';
+      await dbPut('rooms',rm);
+    }
+  }
   await loadAll(); closeModal(); toast('Room saved'); render();
 }
 
