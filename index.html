@@ -4,27 +4,29 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Three Brothers Guest House · Mazimbu, Morogoro</title>
 <link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://googleapis.com"><link rel="preconnect" href="https://gstatic.com" crossorigin><link href="https://googleapis.com" rel="stylesheet">
 <style>
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{margin:0;background:#FAF8F5;color:#0F2942;padding-bottom:76px}
-header{background:#0F2942;color:#FAF8F5;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C87D32;position:sticky;top:0;z-index:20}
-.wrap{max-width:680px;margin:0 auto;padding:14px}
-.card{background:#fff;border:1px solid #e4dfd7;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 6px rgba(15,41,66,.04)}
-.btn{background:#0F2942;color:#FAF8F5;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
-.btn.gold{background:#C87D32;color:#0F2942}
+*{box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+h1,h2,b.brand{font-family:'Fraunces',Georgia,serif;letter-spacing:-0.01em}
+body{margin:0;background:radial-gradient(circle at top right,#eef2f7,#F8F7F4 55%);color:#0B1F3A;padding-bottom:84px}
+header{background:linear-gradient(135deg,#09192F 0%,#122D52 100%);color:#F8F7F4;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #D4AF37;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px rgba(9,25,47,.18)}
+.wrap{max-width:680px;margin:0 auto;padding:16px}
+.card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid rgba(212,175,55,.28);border-radius:16px;padding:16px;margin-bottom:13px;box-shadow:0 6px 18px rgba(11,31,58,.05)}
+.btn{background:linear-gradient(135deg,#0B1F3A,#163660);color:#F8F7F4;border:none;border-radius:11px;padding:11px 15px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;box-shadow:0 4px 12px rgba(11,31,58,.15)}
+.btn.gold{background:linear-gradient(135deg,#D4AF37,#E8C766);color:#09192F;font-weight:800}
 .btn.block{width:100%}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:9px;font-size:14.5px;margin-top:4px}
-nav{position:fixed;bottom:0;left:0;right:0;background:#0F2942;display:flex;border-top:2px solid #C87D32;z-index:30}
-nav button{flex:1;background:none;border:none;color:#cfd9e3;padding:10px 4px;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
-nav button.active{color:#E6A15C}
-.pill{padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
+input,select{width:100%;padding:11px;border:1.5px solid #d5dce4;border-radius:10px;font-size:14.5px;margin-top:4px;background:#fff}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,25,47,.97);backdrop-filter:blur(12px);display:flex;border-top:2px solid #D4AF37;z-index:30;padding:4px 0}
+nav button{flex:1;background:none;border:none;color:#9fb2c9;padding:8px 4px;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:1 !important}
+nav button.active{color:#E8C766}
+.pill{padding:4px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.3px}
 </style>
 </head>
 <body>
 <header>
-  <div><div style="font-size:10.5px;letter-spacing:1.1px;color:#E6A15C;font-weight:700;">MAZIMBU · NEAR IPO IPO</div><b style="font-size:17px;">Three Brothers Guest House</b></div>
+  <div style="display:flex;align-items:center;"><svg width="36" height="36" viewBox="0 0 64 64" style="flex-shrink:0;margin-right:10px;"><rect width="64" height="64" rx="16" fill="#132F56" stroke="#D4AF37" stroke-width="2"/><polygon points="32,12 45,29 19,29" fill="#D4AF37"/><polygon points="18,20 29,34 7,34" fill="#E8C766" opacity=".9"/><polygon points="46,20 57,34 35,34" fill="#E8C766" opacity=".9"/><rect x="14" y="35" width="36" height="16" rx="3" fill="#F8F7F4"/><path d="M28,51 v-9 a4,4 0 0 1 8,0 v9 z" fill="#09192F"/></svg><div><div style="font-size:10px;letter-spacing:1.4px;color:#E8C766;font-weight:800;">MAZIMBU · NEAR IPO IPO</div><b class="brand" style="font-size:18px;color:#fff;">Three Brothers</b></div></div>
   <span id="clockLbl" style="font-size:12px;color:#dce6f0;"></span>
 </header>
 <div class="wrap" id="app"></div>
@@ -88,16 +90,16 @@ function addExp(){
 }
 function viewRooms(){
   const occ=DB.rooms.filter(r=>r.s==='occupied').length;
-  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><b>Occupancy: ${occ} / ${DB.rooms.length} Rooms Occupied</b><br><small style="color:#E6A15C;">Tap any room to Check In (auto-logs TZS 15k/20k) or Check Out</small></div>
-  <div class="grid2">${DB.rooms.map(r=>`<div class="card" onclick="toggleRoom(${r.n})" style="cursor:pointer;border-left:5px solid ${r.s==='occupied'?'#C87D32':'#1f7a4c'};margin-bottom:0;">
-    <div style="display:flex;justify-content:space-between;"><b style="font-size:18px;">Room ${r.n}</b><span class="pill" style="background:${r.s==='occupied'?'#FDF3E7':'#EBF2F8'};color:${r.s==='occupied'?'#8a5a00':'#0F2942'};">${r.s.toUpperCase()}</span></div>
+  return `<div class="card" style="background:#0B1F3A;color:#FAF8F5;"><b>Occupancy: ${occ} / ${DB.rooms.length} Rooms Occupied</b><br><small style="color:#E8C766;">Tap any room to Check In (auto-logs TZS 15k/20k) or Check Out</small></div>
+  <div class="grid2">${DB.rooms.map(r=>`<div class="card" onclick="toggleRoom(${r.n})" style="cursor:pointer;border-left:5px solid ${r.s==='occupied'?'#D4AF37':'#1f7a4c'};margin-bottom:0;">
+    <div style="display:flex;justify-content:space-between;"><b style="font-size:18px;">Room ${r.n}</b><span class="pill" style="background:${r.s==='occupied'?'#FDF3E7':'#EBF2F8'};color:${r.s==='occupied'?'#8a5a00':'#0B1F3A'};">${r.s.toUpperCase()}</span></div>
     <div style="margin-top:6px;font-size:13.5px;"><b>TZS ${r.r.toLocaleString()}</b>/night<br><small>${r.g||'Ready for guest'}</small></div>
   </div>`).join('')}</div>`;
 }
 function viewDrinks(){
-  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><b>🥤 Cold Beverages &amp; Supplies (Alcohol-Free)</b><br><small style="color:#E6A15C;">Tap "-1 Sold" per bottle/item or "+12" / "+24" when restocking crates</small></div>`+
+  return `<div class="card" style="background:#0B1F3A;color:#FAF8F5;"><b>🥤 Cold Beverages &amp; Supplies (Alcohol-Free)</b><br><small style="color:#E8C766;">Tap "-1 Sold" per bottle/item or "+12" / "+24" when restocking crates</small></div>`+
   DB.drinks.map(d=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-    <div><b>${d.name}</b><br><small>Stock: <b style="color:${d.qty<=d.min?'#b91c1c':'#0F2942'};">${d.qty}</b> (Min: ${d.min}) ${d.price?'· TZS '+d.price.toLocaleString():''}</small></div>
+    <div><b>${d.name}</b><br><small>Stock: <b style="color:${d.qty<=d.min?'#b91c1c':'#0B1F3A'};">${d.qty}</b> (Min: ${d.min}) ${d.price?'· TZS '+d.price.toLocaleString():''}</small></div>
     <div style="display:flex;gap:5px;">
       ${d.price?`<button class="btn gold" style="padding:7px 10px;font-size:12.5px;" onclick="sellDrink(${d.id})">-1 Sold</button>`:''}
       <button class="btn" style="padding:7px 9px;font-size:12px;" onclick="restockDrink(${d.id},24)">+24</button>
@@ -130,7 +132,7 @@ function viewAdvisor(){
   const tot=low.reduce((s,x)=>s+x.est,0);
   const brief=`Good day Madam Proprietor. Mazimbu Guest House has ${occ} of 11 rooms occupied. Today income is ${inc.toLocaleString()} shillings. Recommended savings transfer is ${save.toLocaleString()} shillings. ${low.length?low.length+' items need restocking today, estimated at '+tot.toLocaleString()+' shillings.':'All cold drinks and supplies are well stocked.'}`;
   const list=low.length?low.map(i=>`- ${i.name}: Buy +${i.buy} (~TZS ${i.est.toLocaleString()})`).join('\n'):'- All stocks healthy';
-  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#E6A15C;">2027 AI EXECUTIVE BRIEFING</b><button class="btn gold" style="padding:6px 10px;font-size:12.5px;" onclick="speak('${brief.replace(/'/g,'')}')">🔊 Listen</button></div><p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;">${brief}</p></div>
+  return `<div class="card" style="background:#0B1F3A;color:#FAF8F5;"><div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#E8C766;">2027 AI EXECUTIVE BRIEFING</b><button class="btn gold" style="padding:6px 10px;font-size:12.5px;" onclick="speak('${brief.replace(/'/g,'')}')">🔊 Listen</button></div><p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;">${brief}</p></div>
   <div class="card"><div style="display:flex;justify-content:space-between;"><b>1. What to Purchase Today</b><b>TZS ${tot.toLocaleString()}</b></div>
     ${low.length?low.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;"><span>${i.name} (Stock: ${i.qty})</span><b>Buy +${i.buy} (~${i.est.toLocaleString()})</b></div>`).join(''):'<p style="color:#1f7a4c;font-weight:700;">✓ All cold drinks &amp; supplies stocked.</p>'}
     <a class="btn block" style="margin-top:8px;" href="https://wa.me/?text=${encodeURIComponent('Habari, Three Brothers Guest House (Mazimbu, near Ipo Ipo) order:\n'+list)}">📲 Send Order via WhatsApp</a></div>
@@ -149,7 +151,7 @@ function viewAdvisor(){
   </div>`;
 }
 function viewGuest(){
-  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><span style="color:#E6A15C;font-size:11px;font-weight:700;">MAZIMBU · CLOSE TO IPO IPO · MOROGORO</span><h2 style="margin:6px 0;">Three Brothers Guest House &amp; Cold Drinks</h2><p style="font-size:14px;color:#dce6f0;">Clean, quiet rooms near Sokoine University (SUA) &amp; Ipo Ipo, plus chilled alcohol-free sodas, water &amp; juices.</p><a class="btn gold block" href="https://wa.me/255717238156?text=Habari%20Three%20Brothers%20Guest%20House%20Mazimbu%2C%20I%20would%20like%20to%20book%20a%20room.">📲 Book via WhatsApp (+255 717 238 156)</a></div>
+  return `<div class="card" style="background:#0B1F3A;color:#FAF8F5;"><span style="color:#E8C766;font-size:11px;font-weight:700;">MAZIMBU · CLOSE TO IPO IPO · MOROGORO</span><h2 style="margin:6px 0;">Three Brothers Guest House &amp; Cold Drinks</h2><p style="font-size:14px;color:#dce6f0;">Clean, quiet rooms near Sokoine University (SUA) &amp; Ipo Ipo, plus chilled alcohol-free sodas, water &amp; juices.</p><a class="btn gold block" href="https://wa.me/255717238156?text=Habari%20Three%20Brothers%20Guest%20House%20Mazimbu%2C%20I%20would%20like%20to%20book%20a%20room.">📲 Book via WhatsApp (+255 717 238 156)</a></div>
   <div class="card"><b>Standard Rooms (2,3,5,7,22,23):</b> TZS 15,000/night<br><br><b>Deluxe Rooms (4,6,8,9,21):</b> TZS 20,000/night<br><br><b>Front Desk:</b> <a href="tel:+255717238156">+255 717 238 156</a></div>`;
 }
 function render(){
