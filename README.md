@@ -1,76 +1,12 @@
-# Three Brothers Guest House — Tracker
+# Three Brothers Guest House & Cold Drinks — Mazimbu, Morogoro
 
-A single-page, installable PWA (Progressive Web App) for running the day-to-day
-operations of Three Brothers Guest House in Morogoro, Tanzania: rooms, bookings,
-restaurant, income/expenses, inventory, and staff payroll — fully offline.
+An offline-first, installable Progressive Web App (PWA) built by **LERO Systems / Consulting** for **Three Brothers Guest House** in **Mazimbu, Morogoro (close to Ipo Ipo)** — unifying lodging operations, an alcohol-free cold beverages annex, and a **2027 AI Executive Proprietor Advisor**.
 
-Built by **LERO Systems / Consulting**.
+## Key Capabilities
 
----
-
-## Features
-
-- **Rooms** — 11 guest rooms (numbers 2–9, 21–23) plus a dedicated staff room, with status (vacant / occupied / cleaning)
-- **Bookings** — check-in/out, guest name, phone, nights, amount, paid status
-- **Restaurant** — menu management, orders, daily sales. Alcohol-free by design (menu form and UI both flag "No Alcohol")
-- **Money** — expenses (with optional receipt photo), other income, and a rolling Today / This Week / This Month summary
-- **Scan Receipt** — camera capture + on-device OCR (Tesseract.js) to pull amounts off printed receipts; falls back to manual entry if offline on first use or handwriting isn't recognized
-- **Inventory** — stock levels by category (Rooms / Kitchen / General), low-stock warnings, optional photo
-- **Staff & Payroll** — base salary, allowances, advances/emergency payouts (food, transport, family emergency, other), running "owed this month" balance per staff member
-- **Reports** — Today / Week / Month breakdown by income source and expense category, with CSV export
-- **Calculator** — floating quick-access calculator from any screen
-- **Backup/Restore** — one-tap JSON export/import, since all data lives on-device only
-
-## Tech
-
-- Vanilla JS, no build step, no framework — a single `index.html`
-- **IndexedDB** for storage (all data stays on the phone; nothing is sent online)
-- **Service Worker** (`sw.js`) caches the app shell for full offline use after first load
-- **Tesseract.js** (loaded from CDN, cached after first successful use) for receipt OCR
-- Installable as a home-screen app via the browser's "Add to Home Screen" / "Install app" prompt
-
-## File structure
-
-```
-three-brothers/
-├── index.html          All UI, styles, and app logic
-├── manifest.json        PWA manifest (name, icons, theme)
-├── sw.js                 Service worker (offline caching)
-├── icon.svg              Source logo (three roof peaks over a doorway)
-└── icons/
-    ├── icon-32.png        Favicon
-    ├── icon-180.png        Apple touch icon
-    ├── icon-192.png        Android home screen icon
-    └── icon-512.png        Splash / maskable icon
-```
-
-## Deploy (GitHub Pages)
-
-1. Create a new repo, e.g. `three-brothers-guest-house`, under `lonyoriconsulting-maker`
-2. Upload all files above, **keeping the folder structure** (the `icons/` folder must stay a folder)
-3. In repo Settings → Pages, set the source to the `main` branch, root folder
-4. Share the resulting `https://lonyoriconsulting-maker.github.io/three-brothers-guest-house/` URL
-
-On first visit, Chrome will offer "Install app" (Android) or "Add to Home Screen" (iOS Safari).
-
-## Notes on room numbers
-
-Guest rooms are seeded as **2, 3, 4, 5, 6, 7, 8, 9, 21, 22, 23** plus one **Staff Room**
-(excluded from guest booking options and from the occupancy stat on the dashboard).
-This seeding only runs once, the first time the app opens with an empty database —
-editing `GUEST_ROOM_NUMBERS` in `index.html` after that won't retroactively change
-existing installs; use the Rooms tab's Edit button instead.
-
-## Known limitations
-
-- **OCR needs one internet connection the first time** a receipt is scanned (to download
-  the ~2MB Tesseract engine). After that, scanning works fully offline. The app shows a
-  manual-entry fallback if that first download hasn't happened yet.
-- OCR is unreliable on **handwritten** receipts — it's built and tested against printed
-  text. For handwritten tallies, use manual entry (the photo is still attached as proof).
-- Data lives only on the device it was entered on. Use **Settings → Download Backup**
-  weekly and send the file off-device (e.g. via WhatsApp) as a safety net.
-
-## Support
-
-Maintained remotely from Arusha. For issues or feature requests, contact LERO Systems / Consulting.
+- **Direct Operations Menu (`Home · Rooms · Bookings · Money · AI Advisor · More`)** — instant access with non-fading high-contrast icons in Executive Navy (`#0F2942`) and Terracotta Gold (`#C87D32`).
+- **Pre-Configured Fixed Room Rates** — 11 guest rooms: Standard Rooms (`2, 3, 5, 7, 22, 23` at **TZS 15,000/night**) and Deluxe Rooms (`4, 6, 8, 9, 21` at **TZS 20,000/night**), plus a dedicated Staff Room.
+- **2027 AI Executive Proprietor Advisor** — one-tap **Voice & Text Morning Briefing**, smart cold-drinks & housekeeping restock forecasting (with 1-tap WhatsApp supplier order), automated **Daily Savings / Restock / Float** allocation, editable **Lipa Namba** configuration, and 1-tap **WhatsApp Shift Audit** reporting from the front-desk phone (`+255 717 238 156`) to the proprietor (`+255 764 161 683`).
+- **Alcohol-Free Cold Beverages & Restaurant Annex** — tracks chilled sodas, bottled water, tropical juices, and non-alcoholic malt drinks alongside room service.
+- **Public Guest Card (`Guest Card` button)** — clean public showcase for Google Business Profile / Google Maps visitors with transparent rates and 1-tap WhatsApp booking (`+255 717 238 156`).
+- **Full Offline Persistence** — IndexedDB local storage, Service Worker caching (`sw.js`), on-device receipt OCR (`Tesseract.js`), staff payroll tracking, and one-tap JSON backup/export.
