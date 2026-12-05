@@ -1,1009 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Three Brothers Guest House</title>
-<meta name="theme-color" content="#0F2942">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three Brothers Guest House · Mazimbu, Morogoro</title>
+<link rel="icon" href="icon.svg">
 <style>
-:root{
-  --green:#0F2942; --green2:#1F4B3A; --gold:#C87D32; --gold2:#E6A15C;
-  --cream:#FAF8F5; --sage:#EEF1E7; --ink:#22281F; --clay:#B5542A; --ok:#3C6E47;
-  --line:#DCD5C4;
-  --font-d: Georgia,'Iowan Old Style','Palatino Linotype',serif;
-  --font-b: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);font-family:var(--font-b);}
-body{padding-bottom:78px;min-height:100vh;}
-h1,h2,h3{font-family:var(--font-d);margin:0 0 8px;color:var(--green);}
-a{color:inherit;}
-button{font-family:var(--font-b);cursor:pointer;}
-::selection{background:var(--gold2);}
-#splash{position:fixed;inset:0;background:var(--green);color:var(--cream);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;transition:opacity .4s}
-#splash svg{width:88px;height:88px;margin-bottom:14px}
-#splash .tag{font-family:var(--font-d);font-size:20px;letter-spacing:.5px}
-#splash .sub{font-size:12px;opacity:.75;margin-top:4px}
-header{background:var(--green);color:var(--cream);padding:14px 16px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-header svg{width:34px;height:34px;flex:none}
-header .htxt{flex:1;min-width:0}
-header .htxt b{font-family:var(--font-d);font-size:17px;display:block;line-height:1.15}
-header .htxt span{font-size:11px;opacity:.75}
-header .today{font-size:11px;opacity:.85;text-align:right}
-main{padding:14px 14px 96px;max-width:640px;margin:0 auto}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.stat{background:var(--sage);border-radius:12px;padding:12px}
-.stat b{display:block;font-family:var(--font-d);font-size:20px;color:var(--green)}
-.stat span{font-size:11px;color:#5b6157}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
-.section-title h2{font-size:16px}
-.pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;font-weight:600}
-.pill.vacant{background:#e4f0e6;color:var(--ok)}
-.pill.occupied{background:#f6e6da;color:var(--clay)}
-.pill.cleaning{background:#eee8d6;color:#8a7126}
-.room-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.room-row:last-child{border-bottom:none}
-.room-num{font-family:var(--font-d);font-size:18px;color:var(--green);width:34px;flex:none}
-.room-num.staff{font-family:var(--font-b);font-size:10px;font-weight:700;letter-spacing:.5px;width:auto;background:var(--sage);color:#5b6157;padding:3px 7px;border-radius:6px;white-space:nowrap}
-.row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);gap:10px}
-.row:last-child{border-bottom:none}
-.row .meta{font-size:11px;color:#6b7166}
-.amt{font-weight:700;color:var(--green)}
-.amt.neg{color:var(--clay)}
-.btn{background:var(--green);color:var(--cream);border:none;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:600}
-.btn.gold{background:var(--gold);color:var(--green)}
-.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{margin:0;background:#FAF8F5;color:#0F2942;padding-bottom:76px}
+header{background:#0F2942;color:#FAF8F5;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C87D32;position:sticky;top:0;z-index:20}
+.wrap{max-width:680px;margin:0 auto;padding:14px}
+.card{background:#fff;border:1px solid #e4dfd7;border-radius:14px;padding:15px;margin-bottom:12px;box-shadow:0 2px 6px rgba(15,41,66,.04)}
+.btn{background:#0F2942;color:#FAF8F5;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.gold{background:#C87D32;color:#0F2942}
 .btn.block{width:100%}
-.fab{position:fixed;right:16px;bottom:88px;width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--green);font-size:26px;border:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:15}
-nav#bottomnav{position:fixed;bottom:0;left:0;right:0;background:var(--green);display:flex;z-index:30;box-shadow:0 -2px 10px rgba(0,0,0,.2);padding-bottom:env(safe-area-inset-bottom)}
-nav#bottomnav button{flex:1;background:none;border:none;color:#cfd9cf;font-size:10px;padding:9px 2px 8px;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav#bottomnav button.active{color:var(--gold2)}
-nav#bottomnav svg{width:20px;height:20px}
-#moreSheet{position:fixed;inset:0;background:rgba(20,28,20,.5);z-index:40;display:none}
-#moreSheet.open{display:block}
-#moreSheet .panel{position:absolute;bottom:0;left:0;right:0;background:var(--cream);border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
-#moreSheet .opt{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
-#moreSheet .opt:last-child{border:none}
-.modal-wrap{position:fixed;inset:0;background:rgba(20,28,20,.5);z-index:50;display:none;align-items:flex-end}
-.modal-wrap.open{display:flex}
-.modal{background:var(--cream);width:100%;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom))}
-.modal h3{font-size:17px}
-label{display:block;font-size:12px;font-weight:600;color:#4b5147;margin:12px 0 4px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;font-family:var(--font-b)}
-textarea{min-height:60px}
-.row-actions{display:flex;gap:8px;margin-top:16px}
-.row-actions .btn{flex:1}
-.empty{text-align:center;padding:30px 10px;color:#8a8f80}
-.empty b{display:block;color:var(--green);font-family:var(--font-d);margin-bottom:4px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
-.tabs button{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;font-size:12.5px;white-space:nowrap}
-.tabs button.active{background:var(--green);color:var(--cream);border-color:var(--green)}
-.badge-low{background:#f8e4dc;color:var(--clay);font-size:10px;padding:2px 7px;border-radius:99px;margin-left:6px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;z-index:80;opacity:0;transition:opacity .25s;pointer-events:none}
-.toast.show{opacity:1}
-.calcFab{position:fixed;right:16px;bottom:148px;width:44px;height:44px;border-radius:50%;background:var(--green);color:var(--gold2);border:none;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,.2);z-index:15}
-.calc{width:100%}
-.calc .disp{background:var(--ink);color:#fff;font-family:var(--font-d);font-size:26px;padding:14px;border-radius:10px;text-align:right;margin-bottom:10px;min-height:24px;word-break:break-all}
-.calc .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.calc .keys button{padding:16px 0;font-size:17px;border-radius:10px;border:1px solid var(--line);background:#fff}
-.calc .keys button.op{background:var(--sage)}
-.calc .keys button.eq{background:var(--gold);grid-column:span 2}
-.photo-thumb{width:56px;height:56px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
-.scan-box{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:#6b7166;font-size:13px}
-small.hint{display:block;color:#8a8f80;font-size:11px;margin-top:4px}
-.nowrap{white-space:nowrap}
-.chip{font-size:11px;background:var(--sage);padding:3px 8px;border-radius:99px}
-.noalc{display:inline-flex;align-items:center;gap:4px;font-size:10px;background:#e4f0e6;color:var(--ok);padding:3px 8px;border-radius:99px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+input,select{width:100%;padding:10px;border:1px solid #ccc;border-radius:9px;font-size:14.5px;margin-top:4px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0F2942;display:flex;border-top:2px solid #C87D32;z-index:30}
+nav button{flex:1;background:none;border:none;color:#cfd9e3;padding:10px 4px;font-size:11.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button.active{color:#E6A15C}
+.pill{padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700}
 </style>
-<style>
-nav#bottomnav button{opacity:1 !important;transition:none !important;-webkit-tap-highlight-color:transparent;}
-nav#bottomnav button:active,nav#bottomnav button:focus,nav#bottomnav button:hover{opacity:1 !important;color:#E6A15C !important;}
-nav#bottomnav svg{opacity:1 !important;stroke:currentColor !important;flex-shrink:0;}
-</style><style>
-nav#bottomnav button, nav#bottomnav button svg, .fab, .calcFab, button, a.btn {
-  opacity: 1 !important; -webkit-tap-highlight-color: transparent !important;
-}
-nav#bottomnav svg { stroke-width: 2.2 !important; flex-shrink: 0; }
-#pinGate { position:fixed; inset:0; background:#0F2942; color:#FAF8F5; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
-#pinGate.unlocked { display:none !important; }
-</style></head>
+</head>
 <body>
-<div id="pinGate" style="display:none !important;overflow-y:auto;background:#FAF8F5;color:#0F2942;padding:0;">
-  <div style="background:#0F2942;color:#FAF8F5;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C87D32;">
-    <div>
-      <div style="font-size:10.5px;letter-spacing:1.2px;color:#E6A15C;font-weight:700;">MAZIMBU · MOROGORO</div>
-      <b style="font-size:17px;">Three Brothers Guest House</b>
-    </div>
-    <button onclick="document.getElementById('pinGate').style.setProperty('display','none','important')" style="background:#C87D32;color:#0F2942;border:none;padding:8px 12px;border-radius:8px;font-weight:800;font-size:12.5px;">← Back to App</button>
-  </div>
-
-  <div style="max-width:540px;margin:0 auto;padding:18px 16px 40px;">
-    <div style="background:#0F2942;color:#FAF8F5;padding:22px 18px;border-radius:16px;margin-bottom:14px;">
-      <span style="background:#173A5C;color:#E6A15C;padding:4px 10px;border-radius:99px;font-size:11px;font-weight:700;">NEAR IPO IPO · MAZIMBU, MOROGORO</span>
-      <h1 style="font-size:22px;margin:10px 0 6px;line-height:1.25;">Quiet, Clean Hospitality &amp; Refreshing Cold Drinks</h1>
-      <p style="margin:0 0 14px;color:#dce6f0;font-size:14.5px;line-height:1.5;">Conveniently located in Mazimbu close to Ipo Ipo — ideal for Sokoine University (SUA) visitors, researchers, business travelers, and families.</p>
-      <a href="https://wa.me/255717238156?text=Habari%20Three%20Brothers%20Guest%20House%20Mazimbu%2C%20I%20would%20like%20to%20book%20a%20room." style="display:block;background:#C87D32;color:#0F2942;text-align:center;padding:12px;border-radius:10px;font-weight:800;text-decoration:none;font-size:15px;">📲 Book Room via WhatsApp (+255 717 238 156)</a>
-    </div>
-
-    
-    </div>
-    <div style="background:#fff;border:1px solid #e2ddd5;border-radius:14px;padding:16px;margin-bottom:14px;">
-      <h2 style="font-size:16.5px;margin:0 0 10px;color:#0F2942;">🛏 Guest Rooms &amp; Rates</h2>
-      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;">
-        <div><b>Standard Rooms</b><br><small>Rooms 2, 3, 5, 7, 22, 23</small></div>
-        <b>TZS 15,000<small>/night</small></b>
-      </div>
-      <div style="display:flex;justify-content:space-between;padding:8px 0;">
-        <div><b>Deluxe Rooms</b><br><small>Rooms 4, 6, 8, 9, 21</small></div>
-        <b style="color:#C87D32;">TZS 20,000<small>/night</small></b>
-      </div>
-    </div>
-    <div style="background:#fff;border:1px solid #e2ddd5;border-radius:14px;padding:16px;margin-bottom:14px;">
-      <h2 style="font-size:16.5px;margin:0 0 6px;color:#0F2942;">🥤 Cold Beverages Annex (Alcohol-Free)</h2>
-      <p style="margin:0;font-size:14px;color:#444;">Chilled sodas, Kilimanjaro water, Azam juices &amp; soft malt drinks served cold day and evening.</p>
-    </div>
-    <div style="background:#fff;border:1px solid #e2ddd5;border-radius:14px;padding:16px;">
-      <h2 style="font-size:16.5px;margin:0 0 6px;color:#0F2942;">📍 Mazimbu, Morogoro (Near Ipo Ipo)</h2>
-      <p style="margin:0 0 10px;font-size:14px;color:#444;">Front Desk Phone / WhatsApp: <b>+255 717 238 156</b></p>
-      <a href="tel:+255717238156" style="display:block;border:1.5px solid #0F2942;color:#0F2942;text-align:center;padding:10px;border-radius:10px;font-weight:700;text-decoration:none;">📞 Call Front Desk</a>
-    </div>
-  </div>
-  <div id="staffLoginBox" style="display:none;position:fixed;inset:0;background:rgba(15,41,66,0.92);z-index:10000;align-items:center;justify-content:center;padding:20px;">
-    <div style="max-width:330px;width:100%;background:#173A5C;color:#FAF8F5;padding:22px;border-radius:16px;text-align:center;border:1px solid #C87D32;">
-      <b style="font-size:17px;">Proprietor &amp; Staff Portal</b>
-      <p style="font-size:13px;margin:6px 0 14px;">Enter PIN to open Operations &amp; AI Advisor</p>
-      <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="PIN (2027)" style="width:100%;padding:11px;font-size:18px;text-align:center;border-radius:10px;border:1px solid #C87D32;margin-bottom:10px;">
-      <button onclick="checkPin()" style="width:100%;padding:11px;background:#C87D32;color:#0F2942;font-weight:800;border:none;border-radius:10px;font-size:15px;">Unlock Operations</button>
-      <button onclick="document.getElementById('staffLoginBox').style.display='none'" style="width:100%;padding:8px;background:transparent;color:#ccc;border:none;margin-top:6px;">Cancel</button>
-      <p id="pinErr" style="color:#ffb4a2;font-size:13px;margin:8px 0 0;"></p>
-    </div>
-  </div>
-</div>
-<div id="splash" style="display:none;">
-  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0F2942"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C87D32" stroke-width="10" opacity="0.5"/><polygon points="256,96 364,232 148,232" fill="#C87D32"/><polygon points="148,162 232,268 64,268" fill="#E6A15C" opacity="0.92"/><polygon points="364,162 448,268 280,268" fill="#E6A15C" opacity="0.92"/><rect x="116" y="274" width="280" height="122" rx="14" fill="#FAF8F5"/><path d="M226,396 v-66 a30,30 0 0 1 60,0 v66 z" fill="#0F2942"/></svg>
-  <div class="tag">Three Brothers Guest House</div>
-  <div class="sub">Mazimbu, Morogoro &middot; loading&hellip;</div>
-</div>
-
 <header>
-  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0F2942"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C87D32" stroke-width="10" opacity="0.5"/><polygon points="256,96 364,232 148,232" fill="#C87D32"/><polygon points="148,162 232,268 64,268" fill="#E6A15C" opacity="0.92"/><polygon points="364,162 448,268 280,268" fill="#E6A15C" opacity="0.92"/><rect x="116" y="274" width="280" height="122" rx="14" fill="#FAF8F5"/><path d="M226,396 v-66 a30,30 0 0 1 60,0 v66 z" fill="#0F2942"/></svg>
-  <div class="htxt"><b>Three Brothers</b><span>Guest House &amp; Cold Drinks &middot; Mazimbu, Morogoro</span></div>
-  <div style="display:flex;align-items:center;"><div class="today" id="todayLbl"></div><button onclick="document.getElementById('pinGate').style.setProperty('display','block','important')" style="background:#C87D32;color:#0F2942;border:none;padding:5px 9px;border-radius:7px;font-weight:700;font-size:11.5px;margin-left:8px;">Guest Card</button></div>
+  <div><div style="font-size:10.5px;letter-spacing:1.1px;color:#E6A15C;font-weight:700;">MAZIMBU · NEAR IPO IPO</div><b style="font-size:17px;">Three Brothers Guest House</b></div>
+  <span id="clockLbl" style="font-size:12px;color:#dce6f0;"></span>
 </header>
-
-<main id="view"></main>
-
-<button class="fab" id="fabAdd" title="Add">+</button>
-<button class="calcFab" id="calcFab" title="Calculator">&#9673;</button>
-
-<nav id="bottomnav">
-  <button data-v="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>Home</button>
-  <button data-v="rooms"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>Rooms</button>
-  <button data-v="bookings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>Bookings</button>
-  <button data-v="money"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Money</button>
-  <button data-v="advisor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6L15 18H9l-.7-3A7 7 0 0 1 12 2z"/><path d="M9 21h6"/></svg>AI Advisor</button>
-  <button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</button>
+<div class="wrap" id="app"></div>
+<nav id="nav">
+  <button data-t="rooms" class="active" onclick="go('rooms')">🛏<span>Rooms</span></button>
+  <button data-t="drinks" onclick="go('drinks')">🥤<span>Cold Drinks</span></button>
+  <button data-t="money" onclick="go('money')">💰<span>Money</span></button>
+  <button data-t="advisor" onclick="go('advisor')">✨<span>AI Advisor</span></button>
+  <button data-t="guest" onclick="go('guest')">📍<span>Guest Card</span></button>
 </nav>
-
-<div id="moreSheet">
-  <div class="panel">
-    <h3>More</h3>
-    <div class="opt" data-v="restaurant">&#127869; Restaurant</div>
-    <div class="opt" data-v="inventory">&#128230; Inventory</div>
-    <div class="opt" data-v="staff">&#128101; Staff & Payroll</div>
-    <div class="opt" data-v="reports">&#128202; Reports</div>
-    <div class="opt" data-v="scan">&#128247; Scan Receipt</div>
-    <div class="opt" data-v="settings">&#128190; Data & Settings</div>
-    <button class="btn ghost block" id="closeMore" style="margin-top:8px">Close</button>
-  </div>
-</div>
-
-<div class="modal-wrap" id="modalWrap"><div class="modal" id="modalBody"></div></div>
-<div class="modal-wrap" id="calcWrap"><div class="modal"><h3>Calculator</h3><div class="calc" id="calcRoot"></div></div></div>
-<div class="toast" id="toast"></div>
-
 <script>
-/* ===================== DB LAYER ===================== */
-const DB_NAME='threeBrothersDB', DB_VERSION=1;
-const STORES=['rooms','bookings','menu','orders','income','expenses','inventory','staff','staffTx','settings'];
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(DB_NAME,DB_VERSION);
-    req.onupgradeneeded=(e)=>{
-      const db=e.target.result;
-      STORES.forEach(name=>{ if(!db.objectStoreNames.contains(name)) db.createObjectStore(name,{keyPath:'id',autoIncrement:true}); });
-    };
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
+const KEY='tb_mazimbu_2027';
+const DEF={
+  lipa:'Enter Current Lipa Namba', savePct:35,
+  rooms:[
+    {n:2,r:15000,s:'vacant',g:''},{n:3,r:15000,s:'vacant',g:''},{n:4,r:20000,s:'vacant',g:''},
+    {n:5,r:15000,s:'vacant',g:''},{n:6,r:20000,s:'vacant',g:''},{n:7,r:15000,s:'vacant',g:''},
+    {n:8,r:20000,s:'vacant',g:''},{n:9,r:20000,s:'vacant',g:''},{n:21,r:20000,s:'vacant',g:''},
+    {n:22,r:15000,s:'vacant',g:''},{n:23,r:15000,s:'vacant',g:''}
+  ],
+  drinks:[
+    {id:1,name:'Coca-Cola / Fanta / Sprite',qty:36,min:24,cost:700,price:1000},
+    {id:2,name:'Kilimanjaro Water (500ml)',qty:40,min:24,cost:400,price:700},
+    {id:3,name:'Kilimanjaro Water (1.5L)',qty:18,min:12,cost:750,price:1200},
+    {id:4,name:'Azam Tropical Juice (250ml)',qty:24,min:15,cost:650,price:1000},
+    {id:5,name:'Grand Malt / Soft Energy',qty:24,min:15,cost:1100,price:1500},
+    {id:6,name:'Guest Bath Soap & Tissue Set',qty:14,min:10,cost:1200,price:0}
+  ],
+  tx:[]
+};
+let DB=JSON.parse(localStorage.getItem(KEY)||'null')||DEF;
+function saveDB(){ localStorage.setItem(KEY,JSON.stringify(DB)); }
+let TAB='rooms';
+function go(t){ TAB=t; document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.t===t)); render(); }
+function toggleRoom(n){
+  const rm=DB.rooms.find(x=>x.n===n); if(!rm) return;
+  if(rm.s==='vacant'){
+    const g=prompt('Guest name for Room '+n+' (TZS '+rm.r.toLocaleString()+'):','Walk-in Guest');
+    if(g===null) return;
+    const pay=confirm('Paid via Lipa Namba? (OK = Lipa Namba, Cancel = Cash)')?'Lipa':'Cash';
+    rm.s='occupied'; rm.g=g||'Guest';
+    DB.tx.unshift({id:Date.now(),d:new Date().toISOString().slice(0,10),type:'in',cat:'Room '+n,amt:rm.r,pay,note:rm.g});
+  } else { rm.s='vacant'; rm.g=''; }
+  saveDB(); render();
 }
-let DB;
-function st(name,mode='readonly'){ return DB.transaction(name,mode).objectStore(name); }
-function dbAdd(name,val){ return new Promise((res,rej)=>{ const r=st(name,'readwrite').add(val); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-function dbPut(name,val){ return new Promise((res,rej)=>{ const r=st(name,'readwrite').put(val); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-function dbDel(name,id){ return new Promise((res,rej)=>{ const r=st(name,'readwrite').delete(id); r.onsuccess=()=>res(); r.onerror=()=>rej(r.error); }); }
-function dbGetAll(name){ return new Promise((res,rej)=>{ const r=st(name).getAll(); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-function dbGet(name,id){ return new Promise((res,rej)=>{ const r=st(name).get(id); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }); }
-
-/* ===================== HELPERS ===================== */
-const TSh=(n)=> 'TSh ' + Math.round(n||0).toLocaleString('en-US');
-const fmtDate=(d)=> new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
-const todayISO=()=> new Date().toISOString().slice(0,10);
-function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
-function within(dateStr,start,end){ return dateStr>=start && dateStr<=end; }
-function monthRange(offset=0){
-  const d=new Date(); d.setMonth(d.getMonth()+offset);
-  const y=d.getFullYear(), m=d.getMonth();
-  const start=new Date(y,m,1).toISOString().slice(0,10);
-  const end=new Date(y,m+1,0).toISOString().slice(0,10);
-  return {start,end,label:d.toLocaleDateString('en-GB',{month:'long',year:'numeric'})};
+function sellDrink(id){
+  const d=DB.drinks.find(x=>x.id===id); if(!d||d.qty<=0) return;
+  d.qty-=1;
+  if(d.price>0) DB.tx.unshift({id:Date.now(),d:new Date().toISOString().slice(0,10),type:'in',cat:'Cold Drink',amt:d.price,pay:'Lipa/Cash',note:d.name});
+  saveDB(); render();
 }
-function weekRange(){
-  const now=new Date(); const day=(now.getDay()+6)%7;
-  const start=new Date(now); start.setDate(now.getDate()-day);
-  const end=new Date(start); end.setDate(start.getDate()+6);
-  return {start:start.toISOString().slice(0,10), end:end.toISOString().slice(0,10)};
+function restockDrink(id,add){
+  const d=DB.drinks.find(x=>x.id===id); if(!d) return;
+  d.qty+=add; saveDB(); render();
 }
-function fileToDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
-
-/* ===================== APP STATE ===================== */
-const state={ view:'dashboard', rooms:[], bookings:[], menu:[], orders:[], income:[], expenses:[], inventory:[], staff:[], staffTx:[] };
-
-async function loadAll(){
-  const [rooms,bookings,menu,orders,income,expenses,inventory,staff,staffTx]=await Promise.all(
-    STORES.filter(s=>s!=='settings').map(dbGetAll)
-  );
-  state.rooms=rooms; state.bookings=bookings; state.menu=menu; state.orders=orders;
-  state.income=income; state.expenses=expenses; state.inventory=inventory; state.staff=staff; state.staffTx=staffTx;
+function addExp(){
+  const note=prompt('Expense description (e.g. Soda crates, Soap, Electricity):'); if(!note) return;
+  const amt=Number(prompt('Amount in TZS:','0')||0); if(amt<=0) return;
+  DB.tx.unshift({id:Date.now(),d:new Date().toISOString().slice(0,10),type:'out',cat:'Expense',amt,pay:'Cash',note});
+  saveDB(); render();
 }
-
-const GUEST_ROOM_NUMBERS=[2,3,4,5,6,7,8,9,21,22,23];
-async function seedIfEmpty(){
-  const rooms=await dbGetAll('rooms');
-  if(rooms.length===0){
-    const FIXED_RATES={2:15000,3:15000,5:15000,7:15000,22:15000,23:15000,4:20000,6:20000,8:20000,9:20000,21:20000};
-    for(const n of GUEST_ROOM_NUMBERS){
-      const rRate=FIXED_RATES[n]||15000;
-      await dbAdd('rooms',{number:n,type:rRate>=20000?'Deluxe':'Standard',rate:rRate,status:'vacant',isStaff:false});
-    }
-    await dbAdd('rooms',{number:'Staff',type:'Staff Room',rate:0,status:'occupied',isStaff:true});
-  }
-  if((await dbGetAll('inventory')).length===0){
-    for(const it of [
-      {name:'Coca-Cola / Fanta / Sprite (350ml)',category:'Cold Drinks',qty:36,unit:'bottles',min:24,cost:700,price:1000},
-      {name:'Kilimanjaro Water (500ml)',category:'Cold Drinks',qty:40,unit:'bottles',min:24,cost:400,price:700},
-      {name:'Kilimanjaro Water (1.5L)',category:'Cold Drinks',qty:18,unit:'bottles',min:12,cost:750,price:1200},
-      {name:'Azam Juice (250ml)',category:'Cold Drinks',qty:24,unit:'packs',min:15,cost:650,price:1000},
-      {name:'Grand Malt / Soft Energy Drink (330ml)',category:'Cold Drinks',qty:24,unit:'cans',min:15,cost:1100,price:1500},
-      {name:'Guest Bath Soap & Toiletries',category:'Housekeeping',qty:14,unit:'sets',min:10,cost:1200,price:0}
-    ]){ await dbAdd('inventory',it); }
-  }
-  const menu=await dbGetAll('menu');
-  if(menu.length===0){
-    const starter=[
-      {name:'Chapati',price:1000,category:'Breakfast'},
-      {name:'Chai',price:1000,category:'Beverage'},
-      {name:'Ugali & Nyama',price:6000,category:'Lunch'},
-      {name:'Pilau',price:6000,category:'Lunch'},
-      {name:'Soda',price:1500,category:'Beverage'},
-      {name:'Samaki wa Kupaka',price:8000,category:'Dinner'}
-    ];
-    for(const m of starter) await dbAdd('menu',m);
-  }
+function viewRooms(){
+  const occ=DB.rooms.filter(r=>r.s==='occupied').length;
+  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><b>Occupancy: ${occ} / ${DB.rooms.length} Rooms Occupied</b><br><small style="color:#E6A15C;">Tap any room to Check In (auto-logs TZS 15k/20k) or Check Out</small></div>
+  <div class="grid2">${DB.rooms.map(r=>`<div class="card" onclick="toggleRoom(${r.n})" style="cursor:pointer;border-left:5px solid ${r.s==='occupied'?'#C87D32':'#1f7a4c'};margin-bottom:0;">
+    <div style="display:flex;justify-content:space-between;"><b style="font-size:18px;">Room ${r.n}</b><span class="pill" style="background:${r.s==='occupied'?'#FDF3E7':'#EBF2F8'};color:${r.s==='occupied'?'#8a5a00':'#0F2942'};">${r.s.toUpperCase()}</span></div>
+    <div style="margin-top:6px;font-size:13.5px;"><b>TZS ${r.r.toLocaleString()}</b>/night<br><small>${r.g||'Ready for guest'}</small></div>
+  </div>`).join('')}</div>`;
 }
-
-/* ===================== INCOME AGGREGATION ===================== */
-function bookingIncomeInRange(start,end){
-  return state.bookings.filter(b=>within(b.checkIn,start,end)).reduce((s,b)=>s+(b.amount||0),0);
-}
-function restaurantIncomeInRange(start,end){
-  return state.orders.filter(o=>within(o.date,start,end)).reduce((s,o)=>s+(o.total||0),0);
-}
-function manualIncomeInRange(start,end){
-  return state.income.filter(i=>within(i.date,start,end)).reduce((s,i)=>s+(i.amount||0),0);
-}
-function expensesInRange(start,end){
-  return state.expenses.filter(e=>within(e.date,start,end)).reduce((s,e)=>s+(e.amount||0),0);
-}
-function payrollOutInRange(start,end){
-  return state.staffTx.filter(t=>t.type==='payment' && within(t.date,start,end)).reduce((s,t)=>s+(t.amount||0),0)
-       + state.staffTx.filter(t=>(t.type==='advance'||t.type==='oneoff') && within(t.date,start,end)).reduce((s,t)=>s+(t.amount||0),0);
-}
-function totalIncome(start,end){ return bookingIncomeInRange(start,end)+restaurantIncomeInRange(start,end)+manualIncomeInRange(start,end); }
-function totalOut(start,end){ return expensesInRange(start,end)+payrollOutInRange(start,end); }
-
-/* ===================== ROUTER ===================== */
-function setView(v){
-  state.view=v;
-  document.querySelectorAll('#bottomnav button').forEach(b=>b.classList.toggle('active', b.dataset.v===v));
-  document.getElementById('moreSheet').classList.remove('open');
-  render();
-}
-document.querySelectorAll('#bottomnav button').forEach(b=>b.addEventListener('click',()=>{
-  if(b.dataset.v==='more'){ document.getElementById('moreSheet').classList.add('open'); return; }
-  setView(b.dataset.v);
-}));
-document.getElementById('closeMore').addEventListener('click',()=>document.getElementById('moreSheet').classList.remove('open'));
-document.querySelectorAll('#moreSheet .opt').forEach(o=>o.addEventListener('click',()=>setView(o.dataset.v)));
-document.getElementById('moreSheet').addEventListener('click',(e)=>{ if(e.target.id==='moreSheet') e.currentTarget.classList.remove('open'); });
-
-/* ===================== MODAL ===================== */
-function openModal(html){ document.getElementById('modalBody').innerHTML=html; document.getElementById('modalWrap').classList.add('open'); }
-function closeModal(){ document.getElementById('modalWrap').classList.remove('open'); document.getElementById('modalBody').innerHTML=''; }
-document.getElementById('modalWrap').addEventListener('click',(e)=>{ if(e.target.id==='modalWrap') closeModal(); });
-
-/* ===================== FAB (context-aware add) ===================== */
-document.getElementById('fabAdd').addEventListener('click',()=>{
-  const v=state.view;
-  if(v==='rooms') return openRoomForm();
-  if(v==='bookings') return openBookingForm();
-  if(v==='money') return openMoneyChoice();
-  if(v==='restaurant') return openOrderForm();
-  if(v==='inventory') return openInventoryForm();
-  if(v==='staff') return openStaffChoice();
-  toast('Choose a section first (Rooms, Bookings, Money...)');
-});
-
-/* ===================== DASHBOARD ===================== */
-function renderDashboard(){
-  const t=todayISO(); const wk=weekRange(); const mo=monthRange();
-  const guestRooms=state.rooms.filter(r=>!r.isStaff);
-  const occ=guestRooms.filter(r=>r.status==='occupied').length;
-  const todayIncome=totalIncome(t,t);
-  const monthIncome=totalIncome(mo.start,mo.end);
-  const monthOut=totalOut(mo.start,mo.end);
-  const low=state.inventory.filter(i=>i.qty<=i.lowStockThreshold);
-  const upcomingCheckouts=state.bookings.filter(b=>b.checkOut===t);
-  return `
-  <div class="grid2">
-    <div class="stat"><b>${occ}/${guestRooms.length}</b><span>Rooms occupied today</span></div>
-    <div class="stat"><b>${TSh(todayIncome)}</b><span>Today's income</span></div>
-  </div>
-  <div class="grid2" style="margin-top:10px">
-    <div class="stat"><b>${TSh(monthIncome)}</b><span>Income this month (${mo.label})</span></div>
-    <div class="stat"><b>${TSh(monthIncome-monthOut)}</b><span>Profit this month (Net)</span></div>
-  </div>
-  ${low.length? `<div class="section-title"><h2>&#9888; Low stock items</h2></div>
-    <div class="card">${low.map(i=>`<div class="row"><span>${i.name}</span><span class="meta">${i.qty} ${i.unit} left</span></div>`).join('')}</div>` : ''}
-  ${upcomingCheckouts.length? `<div class="section-title"><h2>Check-out today</h2></div>
-    <div class="card">${upcomingCheckouts.map(b=>{const r=state.rooms.find(rm=>rm.id===b.roomId);return `<div class="row"><span>Room ${r?r.number:'?'} &middot; ${b.guestName}</span><span class="amt">${TSh(b.amount)}</span></div>`}).join('')}</div>` : ''}
-  <div class="section-title"><h2>Recent expenses</h2><span class="chip" onclick="setView('money')">View all</span></div>
-  <div class="card">${recentExpensesHTML(5)}</div>
-  `;
-}
-function recentExpensesHTML(n){
-  const items=[...state.expenses].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,n);
-  if(!items.length) return `<div class="empty"><b>No expenses yet</b>Tap + to add</div>`;
-  return items.map(e=>`<div class="row"><span>${e.category}<br><span class="meta">${fmtDate(e.date)}${e.note?' &middot; '+e.note:''}</span></span><span class="amt neg">-${TSh(e.amount)}</span></div>`).join('');
-}
-
-/* ===================== ROOMS ===================== */
-function renderRooms(){
-  const guestCount=state.rooms.filter(r=>!r.isStaff).length;
-  const html=[...state.rooms].sort((a,b)=> a.isStaff!==b.isStaff ? (a.isStaff?1:-1) : (a.number-b.number)).map(r=>{
-    const booking=state.bookings.find(b=>b.roomId===r.id && b.status==='active');
-    return `<div class="room-row">
-      <div class="room-num${r.isStaff?' staff':''}">${r.isStaff?'STAFF':'#'+r.number}</div>
-      <div style="flex:1;padding:0 10px">
-        <div>${r.type} &middot; ${TSh(r.rate)}/night</div>
-        ${booking? `<div class="meta">${booking.guestName} &middot; until ${fmtDate(booking.checkOut)}</div>`:''}
-      </div>
-      <span class="pill ${r.status}">${r.status}</span>
-      <button class="btn sm ghost" style="margin-left:8px" onclick="openRoomForm(${r.id})">Edit</button>
-    </div>`;
-  }).join('');
-  return `<div class="section-title"><h2>Rooms (${guestCount} + staff room)</h2></div><div class="card">${html}</div>
-  <small class="hint">Tap "Edit" to change a room's type, rate or status. A new booking will automatically set it to "occupied".</small>`;
-}
-function openRoomForm(id){
-  const r = id? state.rooms.find(x=>x.id===id) : null;
-  openModal(`
-    <h3>${r?'Edit Room '+(r.isStaff?'(Staff)':'#'+r.number):'New Room'}</h3>
-    <label>Room number (or "Staff" for the staff room)</label><input id="f_number" value="${r?r.number:''}">
-    <label>Type (e.g. Single, Double, Suite)</label><input id="f_type" value="${r?r.type:'Standard'}">
-    <label>Rate per night (TSh)</label><input id="f_rate" type="number" value="${r?r.rate:0}">
-    <label>Status</label>
-    <select id="f_status">
-      <option value="vacant" ${r&&r.status==='vacant'?'selected':''}>Vacant</option>
-      <option value="occupied" ${r&&r.status==='occupied'?'selected':''}>Occupied</option>
-      <option value="cleaning" ${r&&r.status==='cleaning'?'selected':''}>Cleaning</option>
-    </select>
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveRoom(${id||'null'})">Save</button>
-    </div>`);
-}
-async function saveRoom(id){
-  const raw=document.getElementById('f_number').value.trim();
-  const isStaff=isNaN(+raw)||raw==='';
-  const obj={ number:isStaff?raw:+raw, isStaff, type:document.getElementById('f_type').value,
-    rate:+document.getElementById('f_rate').value, status:document.getElementById('f_status').value };
-  if(id) obj.id=id;
-  await dbPut('rooms',obj);
-  const RATE_MAP={2:15000,3:15000,5:15000,7:15000,22:15000,23:15000,4:20000,6:20000,8:20000,9:20000,21:20000};
-  for(const rm of await dbGetAll('rooms')){
-    if(!rm.isStaff && RATE_MAP[rm.number] && Number(rm.rate||0)===0){
-      rm.rate=RATE_MAP[rm.number];
-      rm.type=rm.rate>=20000?'Deluxe':'Standard';
-      await dbPut('rooms',rm);
-    }
-  }
-  await loadAll(); closeModal(); toast('Room saved'); render();
-}
-
-/* ===================== BOOKINGS ===================== */
-function renderBookings(){
-  const list=[...state.bookings].sort((a,b)=>b.checkIn.localeCompare(a.checkIn));
-  const html=list.length? list.map(b=>{
-    const r=state.rooms.find(rm=>rm.id===b.roomId);
-    return `<div class="row">
-      <span>Room ${r?r.number:'?'} &middot; ${b.guestName}<br><span class="meta">${fmtDate(b.checkIn)} &rarr; ${fmtDate(b.checkOut)} (${b.nights} nights)</span></span>
-      <span style="text-align:right">
-        <span class="amt">${TSh(b.amount)}</span><br>
-        <span class="chip">${b.paid?'Paid':'Unpaid'}</span>
-      </span>
+function viewDrinks(){
+  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><b>🥤 Cold Beverages &amp; Supplies (Alcohol-Free)</b><br><small style="color:#E6A15C;">Tap "-1 Sold" per bottle/item or "+12" / "+24" when restocking crates</small></div>`+
+  DB.drinks.map(d=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+    <div><b>${d.name}</b><br><small>Stock: <b style="color:${d.qty<=d.min?'#b91c1c':'#0F2942'};">${d.qty}</b> (Min: ${d.min}) ${d.price?'· TZS '+d.price.toLocaleString():''}</small></div>
+    <div style="display:flex;gap:5px;">
+      ${d.price?`<button class="btn gold" style="padding:7px 10px;font-size:12.5px;" onclick="sellDrink(${d.id})">-1 Sold</button>`:''}
+      <button class="btn" style="padding:7px 9px;font-size:12px;" onclick="restockDrink(${d.id},24)">+24</button>
     </div>
-    <div style="text-align:right;margin:-4px 0 8px">
-      ${b.status==='active'?`<button class="btn sm gold" onclick="checkoutBooking(${b.id})">Check-out</button>`:''}
-      <button class="btn sm ghost" onclick="openBookingForm(${b.id})">Edit</button>
-    </div>`;
-  }).join('') : `<div class="empty"><b>No bookings yet</b>Tap + to add a new booking</div>`;
-  return `<div class="section-title"><h2>Bookings</h2></div><div class="card">${html}</div>`;
+  </div>`).join('');
 }
-function openBookingForm(id){
-  const b=id? state.bookings.find(x=>x.id===id): null;
-  const roomOpts=state.rooms.filter(r=>!r.isStaff).sort((a,b)=>a.number-b.number).map(r=>`<option value="${r.id}" ${b&&b.roomId===r.id?'selected':''}>Room ${r.number} &mdash; ${r.type} (${TSh(r.rate)})</option>`).join('');
-  openModal(`
-    <h3>${b?'Edit Booking':'New Booking'}</h3>
-    <label>Room</label><select id="f_room">${roomOpts}</select>
-    <label>Guest name</label><input id="f_guest" value="${b?b.guestName:''}">
-    <label>Phone (optional)</label><input id="f_phone" value="${b?b.phone||'':''}">
-    <div class="grid2">
-      <div><label>Check-in</label><input id="f_in" type="date" value="${b?b.checkIn:todayISO()}"></div>
-      <div><label>Check-out</label><input id="f_out" type="date" value="${b?b.checkOut:todayISO()}"></div>
-    </div>
-    <label>Total amount (TSh)</label><input id="f_amount" type="number" value="${b?b.amount:''}">
-    <label><input type="checkbox" id="f_paid" style="width:auto" ${b&&b.paid?'checked':''}> Paid</label>
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveBooking(${id||'null'})">Save</button>
-    </div>`);
-}
-async function saveBooking(id){
-  const roomId=+document.getElementById('f_room').value;
-  const checkIn=document.getElementById('f_in').value, checkOut=document.getElementById('f_out').value;
-  const nights=Math.max(1, Math.round((new Date(checkOut)-new Date(checkIn))/86400000)||1);
-  const obj={ roomId, guestName:document.getElementById('f_guest').value, phone:document.getElementById('f_phone').value,
-    checkIn, checkOut, nights, amount:+document.getElementById('f_amount').value, paid:document.getElementById('f_paid').checked,
-    status:'active', createdAt:todayISO() };
-  if(id){ const old=state.bookings.find(x=>x.id===id); obj.id=id; obj.status=old.status; }
-  await dbPut('bookings',obj);
-  const room=state.rooms.find(r=>r.id===roomId);
-  if(room && obj.status==='active'){ room.status='occupied'; await dbPut('rooms',room); }
-  await loadAll(); closeModal(); toast('Booking imehifadhiwa'); render();
-}
-async function checkoutBooking(id){
-  const b=state.bookings.find(x=>x.id===id); b.status='done';
-  await dbPut('bookings',b);
-  const room=state.rooms.find(r=>r.id===b.roomId);
-  if(room){ room.status='cleaning'; await dbPut('rooms',room); }
-  await loadAll(); toast('Mgeni ametoka. Chumba sasa "cleaning".'); render();
+/* JS_SLOT_4 */
+
+function viewMoney(){
+  const td=new Date().toISOString().slice(0,10);
+  const inc=DB.tx.filter(x=>x.type==='in'&&x.d===td).reduce((s,x)=>s+x.amt,0);
+  const exp=DB.tx.filter(x=>x.type==='out'&&x.d===td).reduce((s,x)=>s+x.amt,0);
+  return `<div class="grid2">
+    <div class="card" style="background:#EBF2F8;"><small>TODAY INCOME</small><br><b style="font-size:18px;">TZS ${inc.toLocaleString()}</b></div>
+    <div class="card" style="background:#FDF3E7;"><small>TODAY EXPENSES</small><br><b style="font-size:18px;color:#8a5a00;">TZS ${exp.toLocaleString()}</b></div>
+  </div>
+  <button class="btn gold block" style="margin-bottom:12px;" onclick="addExp()">+ Record Expense / Purchase</button>
+  <div class="card"><h3 style="margin:0 0 8px;font-size:16px;">Recent Activity</h3>`+
+  (DB.tx.slice(0,15).map(t=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;font-size:13.5px;"><div><b>${t.cat}</b> · ${t.note}<br><small>${t.d} (${t.pay})</small></div><b style="color:${t.type==='in'?'#1f7a4c':'#b91c1c'};">${t.type==='in'?'+':'-'}TZS ${t.amt.toLocaleString()}</b></div>`).join('')||'<small>No transactions recorded today yet.</small>')+`</div>`;
 }
 
-/* ===================== MONEY (income + expenses) ===================== */
-let moneyTab='expenses';
-function renderMoney(){
-  return `
-  <div class="tabs">
-    <button class="${moneyTab==='expenses'?'active':''}" onclick="setMoneyTab('expenses')">Expenses</button>
-    <button class="${moneyTab==='income'?'active':''}" onclick="setMoneyTab('income')">Other Income</button>
-    <button class="${moneyTab==='summary'?'active':''}" onclick="setMoneyTab('summary')">Summary</button>
-  </div>
-  <div id="moneyBody">${moneyTab==='expenses'?expensesTabHTML():moneyTab==='income'?incomeTabHTML():moneySummaryHTML()}</div>`;
-}
-function setMoneyTab(t){ moneyTab=t; render(); }
-function expensesTabHTML(){
-  const list=[...state.expenses].sort((a,b)=>b.date.localeCompare(a.date));
-  const rows=list.length? list.map(e=>`<div class="row">
-    <span>${e.photo?`<img class="photo-thumb" src="${e.photo}" style="float:left;margin-right:8px">`:''}${e.category}<br><span class="meta">${fmtDate(e.date)}${e.note?' &middot; '+e.note:''}</span></span>
-    <span class="amt neg">-${TSh(e.amount)}</span></div>`).join('') : `<div class="empty"><b>No expenses</b>Tap + to add, or use "Scan Receipt"</div>`;
-  return `<div class="card">${rows}</div>`;
-}
-function incomeTabHTML(){
-  const list=[...state.income].sort((a,b)=>b.date.localeCompare(a.date));
-  const rows=list.length? list.map(i=>`<div class="row"><span>${i.source}<br><span class="meta">${fmtDate(i.date)}${i.note?' &middot; '+i.note:''}</span></span><span class="amt">+${TSh(i.amount)}</span></div>`).join('') : `<div class="empty"><b>No other income</b>Room and restaurant income is calculated automatically</div>`;
-  return `<div class="card">${rows}</div><small class="hint">This is only for extra income (e.g. hall rental). Room and restaurant income appears automatically in the Summary.</small>`;
-}
-function moneySummaryHTML(){
-  const t=todayISO(); const wk=weekRange(); const mo=monthRange();
-  function block(label,s,e){
-    const bi=bookingIncomeInRange(s,e), ri=restaurantIncomeInRange(s,e), mi=manualIncomeInRange(s,e);
-    const exp=expensesInRange(s,e), pay=payrollOutInRange(s,e);
-    const inc=bi+ri+mi, out=exp+pay;
-    return `<div class="card">
-      <h3 style="font-size:15px">${label}</h3>
-      <div class="row"><span>Room income</span><span class="amt">${TSh(bi)}</span></div>
-      <div class="row"><span>Restaurant income</span><span class="amt">${TSh(ri)}</span></div>
-      <div class="row"><span>Other income</span><span class="amt">${TSh(mi)}</span></div>
-      <div class="row"><span>Expenses</span><span class="amt neg">-${TSh(exp)}</span></div>
-      <div class="row"><span>Staff payments</span><span class="amt neg">-${TSh(pay)}</span></div>
-      <div class="row"><b>Total (Net)</b><b class="amt">${TSh(inc-out)}</b></div>
-    </div>`;
-  }
-  return block('Today',t,t)+block('This week',wk.start,wk.end)+block(mo.label,mo.start,mo.end);
-}
-function openMoneyChoice(){
-  openModal(`<h3>Add</h3>
-    <div class="row-actions">
-      <button class="btn block" onclick="closeModal();openExpenseForm()">Expense</button>
-      <button class="btn gold block" onclick="closeModal();openIncomeForm()">Other income</button>
-    </div>`);
-}
-function openExpenseForm(id,prefillAmount,prefillPhoto){
-  const e=id? state.expenses.find(x=>x.id===id): null;
-  const cats=['Supplies','Utilities','Repairs','Restaurant/Kitchen','Transport','Marketing','Other'];
-  openModal(`
-    <h3>${e?'Edit Expense':'New Expense'}</h3>
-    <label>Category</label><select id="f_cat">${cats.map(c=>`<option ${e&&e.category===c?'selected':''}>${c}</option>`).join('')}</select>
-    <label>Date</label><input id="f_date" type="date" value="${e?e.date:todayISO()}">
-    <label>Amount (TSh)</label><input id="f_amount" type="number" value="${e?e.amount:(prefillAmount||'')}">
-    <label>Notes (optional)</label><input id="f_note" value="${e?e.note||'':''}">
-    <label>Receipt photo (optional)</label>
-    <input id="f_photo" type="file" accept="image/*" capture="environment">
-    ${(e&&e.photo)||prefillPhoto? `<img class="photo-thumb" style="margin-top:8px" src="${prefillPhoto||e.photo}">`:''}
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveExpense(${id||'null'},'${prefillPhoto?prefillPhoto:(e&&e.photo)?e.photo:''}')">Save</button>
-    </div>`);
-}
-async function saveExpense(id,existingPhoto){
-  const fileInput=document.getElementById('f_photo');
-  let photo=existingPhoto||null;
-  if(fileInput.files && fileInput.files[0]) photo=await fileToDataURL(fileInput.files[0]);
-  const obj={ category:document.getElementById('f_cat').value, date:document.getElementById('f_date').value,
-    amount:+document.getElementById('f_amount').value, note:document.getElementById('f_note').value, photo };
-  if(id) obj.id=id;
-  await dbPut('expenses',obj);
-  await loadAll(); closeModal(); toast('Expense saved'); render();
-}
-function openIncomeForm(id){
-  const i=id? state.income.find(x=>x.id===id): null;
-  openModal(`
-    <h3>${i?'Edit Income':'Other Income'}</h3>
-    <label>Source (e.g. Hall rental)</label><input id="f_source" value="${i?i.source:''}">
-    <label>Date</label><input id="f_date" type="date" value="${i?i.date:todayISO()}">
-    <label>Amount (TSh)</label><input id="f_amount" type="number" value="${i?i.amount:''}">
-    <label>Notes (optional)</label><input id="f_note" value="${i?i.note||'':''}">
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn gold" onclick="saveIncome(${id||'null'})">Save</button>
-    </div>`);
-}
-async function saveIncome(id){
-  const obj={ source:document.getElementById('f_source').value, date:document.getElementById('f_date').value,
-    amount:+document.getElementById('f_amount').value, note:document.getElementById('f_note').value };
-  if(id) obj.id=id;
-  await dbPut('income',obj);
-  await loadAll(); closeModal(); toast('Income saved'); render();
+function speak(t){ if('speechSynthesis' in window){ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t); u.lang='en-GB'; speechSynthesis.speak(u); } }
+function saveCfg(){ DB.lipa=document.getElementById('inLipa').value.trim()||DB.lipa; DB.savePct=Number(document.getElementById('inPct').value||35); saveDB(); render(); }
+function viewAdvisor(){
+  const td=new Date().toISOString().slice(0,10), occ=DB.rooms.filter(r=>r.s==='occupied').length;
+  const inc=DB.tx.filter(x=>x.type==='in'&&x.d===td).reduce((s,x)=>s+x.amt,0);
+  const net=Math.max(0,inc-DB.tx.filter(x=>x.type==='out'&&x.d===td).reduce((s,x)=>s+x.amt,0));
+  const save=Math.round(net*(DB.savePct/100)), rsv=Math.round(net*0.4), flt=Math.max(0,net-save-rsv);
+  const low=DB.drinks.filter(d=>d.qty<=d.min).map(d=>({...d,buy:Math.ceil(d.min*1.6)-d.qty,est:(Math.ceil(d.min*1.6)-d.qty)*d.cost}));
+  const tot=low.reduce((s,x)=>s+x.est,0);
+  const brief=`Good day Madam Proprietor. Mazimbu Guest House has ${occ} of 11 rooms occupied. Today income is ${inc.toLocaleString()} shillings. Recommended savings transfer is ${save.toLocaleString()} shillings. ${low.length?low.length+' items need restocking today, estimated at '+tot.toLocaleString()+' shillings.':'All cold drinks and supplies are well stocked.'}`;
+  const list=low.length?low.map(i=>`- ${i.name}: Buy +${i.buy} (~TZS ${i.est.toLocaleString()})`).join('\n'):'- All stocks healthy';
+  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><div style="display:flex;justify-content:space-between;align-items:center;"><b style="color:#E6A15C;">2027 AI EXECUTIVE BRIEFING</b><button class="btn gold" style="padding:6px 10px;font-size:12.5px;" onclick="speak('${brief.replace(/'/g,'')}')">🔊 Listen</button></div><p style="margin:8px 0 0;font-size:14.5px;line-height:1.5;">${brief}</p></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;"><b>1. What to Purchase Today</b><b>TZS ${tot.toLocaleString()}</b></div>
+    ${low.length?low.map(i=>`<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eee;"><span>${i.name} (Stock: ${i.qty})</span><b>Buy +${i.buy} (~${i.est.toLocaleString()})</b></div>`).join(''):'<p style="color:#1f7a4c;font-weight:700;">✓ All cold drinks &amp; supplies stocked.</p>'}
+    <a class="btn block" style="margin-top:8px;" href="https://wa.me/?text=${encodeURIComponent('Habari, Three Brothers Guest House (Mazimbu, near Ipo Ipo) order:\n'+list)}">📲 Send Order via WhatsApp</a></div>
+  /* JS_SLOT_6 */`;
 }
 
-/* ===================== RESTAURANT ===================== */
-function renderRestaurant(){
-  const orders=[...state.orders].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30);
-  const todayTotal=restaurantIncomeInRange(todayISO(),todayISO());
-  return `
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
-    <div><b style="font-family:var(--font-d);font-size:18px;color:var(--green)">${TSh(todayTotal)}</b><div class="meta">Today's sales &middot; Restaurant</div></div>
-    <span class="noalc">&#128683; No Alcohol</span>
-  </div>
-  <div class="section-title"><h2>Recent orders</h2><span class="chip" onclick="openMenuManager()">Menu</span></div>
-  <div class="card">${orders.length? orders.map(o=>`<div class="row"><span>${o.items.map(it=>it.qty+'x '+it.name).join(', ')}<br><span class="meta">${fmtDate(o.date)}</span></span><span class="amt">${TSh(o.total)}</span></div>`).join(''):`<div class="empty"><b>No orders yet</b>Tap + to add an order</div>`}</div>`;
-}
-function openOrderForm(){
-  if(!state.menu.length){ toast('Add menu items first'); return openMenuManager(); }
-  const rows=state.menu.map(m=>`<div class="row"><span>${m.name} &middot; ${TSh(m.price)}</span>
-    <span><input type="number" min="0" value="0" style="width:60px" class="ordQty" data-id="${m.id}" data-price="${m.price}" data-name="${m.name}"></span></div>`).join('');
-  openModal(`<h3>New Order</h3><div class="card" style="max-height:40vh;overflow:auto">${rows}</div>
-    <label>Date</label><input id="f_odate" type="date" value="${todayISO()}">
-    <label>Notes (optional, e.g. Table 3)</label><input id="f_onote" placeholder="">
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveOrder()">Save Order</button>
-    </div>`);
-}
-async function saveOrder(){
-  const qtyEls=[...document.querySelectorAll('.ordQty')].filter(el=>+el.value>0);
-  if(!qtyEls.length){ toast('Enter a quantity for at least one item'); return; }
-  const items=qtyEls.map(el=>({name:el.dataset.name, price:+el.dataset.price, qty:+el.value}));
-  const total=items.reduce((s,it)=>s+it.price*it.qty,0);
-  await dbAdd('orders',{ date:document.getElementById('f_odate').value, items, total, note:document.getElementById('f_onote').value });
-  await loadAll(); closeModal(); toast('Order saved'); render();
-}
-function openMenuManager(){
-  const rows=state.menu.map(m=>`<div class="row"><span>${m.name} &middot; ${m.category}</span><span>${TSh(m.price)} <button class="btn sm ghost" onclick="deleteMenuItem(${m.id})">Delete</button></span></div>`).join('');
-  openModal(`<h3>Restaurant Menu</h3><div class="card">${rows||'<div class="empty">Nothing here yet</div>'}</div>
-    <label>Food/drink name</label><input id="f_mname">
-    <label>Category</label><input id="f_mcat" placeholder="Breakfast / Lunch / Dinner / Beverage">
-    <label>Price (TSh)</label><input id="f_mprice" type="number">
-    <div class="row-actions"><button class="btn ghost" onclick="closeModal()">Close</button><button class="btn" onclick="addMenuItem()">Add to Menu</button></div>
-    <small class="hint">No alcoholic drinks are allowed on this menu.</small>`);
-}
-async function addMenuItem(){
-  const name=document.getElementById('f_mname').value.trim();
-  if(!name) return;
-  await dbAdd('menu',{name,category:document.getElementById('f_mcat').value||'Other',price:+document.getElementById('f_mprice').value});
-  await loadAll(); openMenuManager();
-}
-async function deleteMenuItem(id){ await dbDel('menu',id); await loadAll(); openMenuManager(); }
-
-/* ===================== INVENTORY ===================== */
-function renderInventory(){
-  const list=[...state.inventory].sort((a,b)=>a.name.localeCompare(b.name));
-  const rows=list.length? list.map(i=>`<div class="row">
-    <span>${i.photo?`<img class="photo-thumb" src="${i.photo}" style="float:left;margin-right:8px">`:''}${i.name} ${i.qty<=i.lowStockThreshold?'<span class="badge-low">Low stock</span>':''}<br><span class="meta">${i.category}</span></span>
-    <span style="text-align:right">${i.qty} ${i.unit}<br><button class="btn sm ghost" onclick="openInventoryForm(${i.id})">Hariri</button></span></div>`).join('') : `<div class="empty"><b>No items yet</b>Tap + to add</div>`;
-  return `<div class="section-title"><h2>Inventory</h2></div><div class="card">${rows}</div>`;
-}
-function openInventoryForm(id){
-  const i=id? state.inventory.find(x=>x.id===id): null;
-  openModal(`
-    <h3>${i?'Edit Item':'New Item'}</h3>
-    <label>Name</label><input id="f_iname" value="${i?i.name:''}">
-    <label>Category</label><select id="f_icat">
-      <option ${i&&i.category==='Rooms'?'selected':''}>Rooms</option>
-      <option ${i&&i.category==='Kitchen'?'selected':''}>Kitchen</option>
-      <option ${i&&i.category==='General'?'selected':''}>General</option>
-    </select>
-    <div class="grid2">
-      <div><label>Quantity on hand</label><input id="f_iqty" type="number" value="${i?i.qty:0}"></div>
-      <div><label>Unit (e.g. pcs, kg, ltr)</label><input id="f_iunit" value="${i?i.unit:'pcs'}"></div>
-    </div>
-    <label>Warn when it drops to</label><input id="f_ilow" type="number" value="${i?i.lowStockThreshold:2}">
-    <label>Photo (optional)</label><input id="f_iphoto" type="file" accept="image/*" capture="environment">
-    ${i&&i.photo?`<img class="photo-thumb" style="margin-top:8px" src="${i.photo}">`:''}
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveInventory(${id||'null'},'${i&&i.photo?i.photo:''}')">Save</button>
-    </div>`);
-}
-async function saveInventory(id,existingPhoto){
-  const fileInput=document.getElementById('f_iphoto');
-  let photo=existingPhoto||null;
-  if(fileInput.files && fileInput.files[0]) photo=await fileToDataURL(fileInput.files[0]);
-  const obj={ name:document.getElementById('f_iname').value, category:document.getElementById('f_icat').value,
-    qty:+document.getElementById('f_iqty').value, unit:document.getElementById('f_iunit').value,
-    lowStockThreshold:+document.getElementById('f_ilow').value, photo, updatedAt:todayISO() };
-  if(id) obj.id=id;
-  await dbPut('inventory',obj);
-  await loadAll(); closeModal(); toast('Item saved'); render();
-}
-
-/* ===================== STAFF & PAYROLL ===================== */
-function staffBalance(staffId,start,end){
-  const tx=state.staffTx.filter(t=>t.staffId===staffId && within(t.date,start,end));
-  const allow=tx.filter(t=>t.type==='allowance').reduce((s,t)=>s+t.amount,0);
-  const adv=tx.filter(t=>t.type==='advance'||t.type==='oneoff').reduce((s,t)=>s+t.amount,0);
-  const paid=tx.filter(t=>t.type==='payment').reduce((s,t)=>s+t.amount,0);
-  const staffMember=state.staff.find(s=>s.id===staffId);
-  const base=staffMember?staffMember.baseSalary:0;
-  return { base, allow, adv, paid, owed: base+allow-adv-paid };
-}
-function renderStaff(){
-  const mo=monthRange();
-  const rows=state.staff.map(s=>{
-    const b=staffBalance(s.id,mo.start,mo.end);
-    return `<div class="card">
-      <div class="row"><span><b>${s.name}</b><br><span class="meta">${s.role}</span></span>
-        <span><button class="btn sm ghost" onclick="openStaffForm(${s.id})">Edit</button></span></div>
-      <div class="row"><span>Base salary</span><span>${TSh(b.base)}</span></div>
-      <div class="row"><span>Allowance</span><span>${TSh(b.allow)}</span></div>
-      <div class="row"><span>Advances/emergency</span><span class="neg">-${TSh(b.adv)}</span></div>
-      <div class="row"><span>Already paid this month</span><span class="neg">-${TSh(b.paid)}</span></div>
-      <div class="row"><b>Owed this month (${mo.label})</b><b class="amt">${TSh(b.owed)}</b></div>
-      <div class="row-actions">
-        <button class="btn sm ghost" onclick="openStaffTxForm(${s.id},'advance')">Advance/Emergency</button>
-        <button class="btn sm ghost" onclick="openStaffTxForm(${s.id},'allowance')">Allowance</button>
-        <button class="btn sm gold" onclick="openStaffTxForm(${s.id},'payment')">Pay Salary</button>
-      </div>
-    </div>`;
-  }).join('');
-  return `<div class="section-title"><h2>Staff (${mo.label})</h2></div>${rows||`<div class="empty"><b>No staff yet</b>Tap + to add</div>`}`;
-}
-function openStaffChoice(){ openStaffForm(); }
-function openStaffForm(id){
-  const s=id? state.staff.find(x=>x.id===id): null;
-  openModal(`
-    <h3>${s?'Edit Staff Member':'New Staff Member'}</h3>
-    <label>Name</label><input id="f_sname" value="${s?s.name:''}">
-    <label>Role</label><input id="f_srole" value="${s?s.role:''}">
-    <label>Phone (optional)</label><input id="f_sphone" value="${s?s.phone||'':''}">
-    <label>Base monthly salary (TSh)</label><input id="f_ssalary" type="number" value="${s?s.baseSalary:''}">
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn" onclick="saveStaff(${id||'null'})">Save</button>
-    </div>`);
-}
-async function saveStaff(id){
-  const obj={ name:document.getElementById('f_sname').value, role:document.getElementById('f_srole').value,
-    phone:document.getElementById('f_sphone').value, baseSalary:+document.getElementById('f_ssalary').value };
-  if(id) obj.id=id;
-  await dbPut('staff',obj);
-  await loadAll(); closeModal(); toast('Staff member saved'); render();
-}
-function openStaffTxForm(staffId,type){
-  const labels={advance:'Advance / Emergency',allowance:'Allowance',payment:'Pay Salary'};
-  const reasons = type==='advance'? `<label>Reason</label><select id="f_reason">
-      <option>Food</option><option>Transport</option><option>Family emergency</option><option>Other</option></select>`:'';
-  openModal(`<h3>${labels[type]}</h3>
-    <label>Amount (TSh)</label><input id="f_txamt" type="number">
-    <label>Date</label><input id="f_txdate" type="date" value="${todayISO()}">
-    ${reasons}
-    <label>Notes (optional)</label><input id="f_txnote">
-    <div class="row-actions">
-      <button class="btn ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn gold" onclick="saveStaffTx(${staffId},'${type}')">Save</button>
-    </div>`);
-}
-async function saveStaffTx(staffId,type){
-  const obj={ staffId, type, amount:+document.getElementById('f_txamt').value, date:document.getElementById('f_txdate').value,
-    reason: type==='advance'? document.getElementById('f_reason').value : null, note:document.getElementById('f_txnote').value };
-  await dbAdd('staffTx',obj);
-  await loadAll(); closeModal(); toast('Saved'); render();
-}
-
-/* ===================== REPORTS ===================== */
-let reportRange='month';
-function renderReports(){
-  const t=todayISO(); const wk=weekRange(); const mo=monthRange();
-  let s,e,label;
-  if(reportRange==='today'){ s=t;e=t;label='Today'; }
-  else if(reportRange==='week'){ s=wk.start;e=wk.end;label='This week'; }
-  else { s=mo.start;e=mo.end;label=mo.label; }
-  const bi=bookingIncomeInRange(s,e), ri=restaurantIncomeInRange(s,e), mi=manualIncomeInRange(s,e);
-  const exp=expensesInRange(s,e), pay=payrollOutInRange(s,e);
-  const inc=bi+ri+mi, out=exp+pay;
-  const byCat={};
-  state.expenses.filter(x=>within(x.date,s,e)).forEach(x=>byCat[x.category]=(byCat[x.category]||0)+x.amount);
-  return `
-  <div class="tabs">
-    <button class="${reportRange==='today'?'active':''}" onclick="setReportRange('today')">Today</button>
-    <button class="${reportRange==='week'?'active':''}" onclick="setReportRange('week')">Week</button>
-    <button class="${reportRange==='month'?'active':''}" onclick="setReportRange('month')">Month</button>
-  </div>
-  <div class="card">
-    <h3 style="font-size:15px">${label}</h3>
-    <div class="row"><span>Room income</span><span class="amt">${TSh(bi)}</span></div>
-    <div class="row"><span>Restaurant income</span><span class="amt">${TSh(ri)}</span></div>
-    <div class="row"><span>Other income</span><span class="amt">${TSh(mi)}</span></div>
-    <div class="row"><b>Total Income</b><b class="amt">${TSh(inc)}</b></div>
-  </div>
-  <div class="card">
-    <h3 style="font-size:15px">Expenses by category</h3>
-    ${Object.keys(byCat).length? Object.entries(byCat).map(([c,a])=>`<div class="row"><span>${c}</span><span class="amt neg">${TSh(a)}</span></div>`).join(''):'<div class="empty">No expenses</div>'}
-    <div class="row"><span>Staff payments</span><span class="amt neg">${TSh(pay)}</span></div>
-    <div class="row"><b>Total Expenses</b><b class="amt neg">${TSh(out)}</b></div>
-  </div>
-  <div class="card" style="background:var(--green);color:var(--cream)">
-    <div class="row" style="border:none"><b style="font-family:var(--font-d);font-size:18px">Net Profit</b><b style="font-family:var(--font-d);font-size:18px;color:${inc-out>=0?'var(--gold2)':'#f0a58b'}">${TSh(inc-out)}</b></div>
-  </div>
-  <button class="btn ghost block" onclick="exportCSV('${s}','${e}','${label.replace(/'/g,"")}')">Download CSV (Excel)</button>`;
-}
-function setReportRange(r){ reportRange=r; render(); }
-function exportCSV(s,e,label){
-  let rows=[['Type','Date','Description','Amount (TSh)']];
-  state.bookings.filter(b=>within(b.checkIn,s,e)).forEach(b=>rows.push(['Income-Room',b.checkIn,b.guestName,b.amount]));
-  state.orders.filter(o=>within(o.date,s,e)).forEach(o=>rows.push(['Income-Restaurant',o.date,o.items.map(i=>i.qty+'x'+i.name).join('; '),o.total]));
-  state.income.filter(i=>within(i.date,s,e)).forEach(i=>rows.push(['Income-Other',i.date,i.source,i.amount]));
-  state.expenses.filter(x=>within(x.date,s,e)).forEach(x=>rows.push(['Expense',x.date,x.category+(x.note?' - '+x.note:''),-x.amount]));
-  state.staffTx.filter(t=>within(t.date,s,e)).forEach(t=>rows.push(['Staff-'+t.type,t.date,(state.staff.find(x=>x.id===t.staffId)||{}).name||'',-t.amount]));
-  const csv=rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
-  const blob=new Blob([csv],{type:'text/csv'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ThreeBrothers_${label.replace(/\s/g,'_')}.csv`; a.click();
-}
-
-/* ===================== SCAN RECEIPT (OCR) ===================== */
-let tesseractLoaded=false;
-function loadTesseract(){
-  return new Promise((resolve,reject)=>{
-    if(tesseractLoaded) return resolve();
-    const s=document.createElement('script');
-    s.src='https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/5.0.4/tesseract.min.js';
-    s.onload=()=>{ tesseractLoaded=true; resolve(); };
-    s.onerror=()=>reject(new Error('offline'));
-    document.head.appendChild(s);
-  });
-}
-function renderScan(){
-  return `<div class="section-title"><h2>Scan Receipt</h2></div>
-  <div class="scan-box">
-    &#128247;<br><br>Take a photo of a shop or restaurant receipt.<br>Numbers will be detected automatically (needs internet only the first time).
-    <br><br><input type="file" accept="image/*" capture="environment" id="scanInput">
-  </div>
-  <div id="scanResult" style="margin-top:14px"></div>`;
-}
-document.addEventListener('change',async(e)=>{
-  if(e.target && e.target.id==='scanInput'){
-    const file=e.target.files[0]; if(!file) return;
-    const dataUrl=await fileToDataURL(file);
-    const resultEl=document.getElementById('scanResult');
-    resultEl.innerHTML=`<div class="card"><img class="photo-thumb" style="width:100%;height:auto" src="${dataUrl}"><p class="meta" style="margin-top:8px">Reading numbers...</p></div>`;
-    try{
-      await loadTesseract();
-      const { data:{ text } } = await Tesseract.recognize(dataUrl,'eng');
-      const numbers=(text.match(/\d[\d,\.]{2,}/g)||[]).map(n=>n.replace(/[,\.]/g,'')).filter(n=>+n>500);
-      resultEl.innerHTML=`<div class="card">
-        <img class="photo-thumb" style="width:100%;height:auto" src="${dataUrl}">
-        <p class="meta" style="margin:8px 0">Numbers found &mdash; tap the correct one:</p>
-        ${numbers.length? numbers.map(n=>`<button class="btn sm ghost" style="margin:3px" onclick='closeModal();openExpenseForm(null,${n},${JSON.stringify(dataUrl)})'>${TSh(+n)}</button>`).join(''):'<span class="meta">No number detected &mdash; enter manually</span>'}
-        <div class="row-actions"><button class="btn block" onclick='openExpenseForm(null,null,${JSON.stringify(dataUrl)})'>Enter Manually (keep this photo)</button></div>
-      </div>`;
-    }catch(err){
-      resultEl.innerHTML=`<div class="card"><img class="photo-thumb" style="width:100%;height:auto" src="${dataUrl}">
-        <p class="meta" style="margin:8px 0">Reading numbers needs internet the first time. You can enter the amount manually &mdash; the photo is saved.</p>
-        <button class="btn block" onclick='openExpenseForm(null,null,${JSON.stringify(dataUrl)})'>Enter Manually</button></div>`;
-    }
-  }
-});
-
-/* ===================== SETTINGS / DATA ===================== */
-function renderSettings(){
-  return `<div class="section-title"><h2>Data & Settings</h2></div>
-  <div class="card">
-    <p class="meta">All data is stored on this phone only (offline). Nothing is sent online.</p>
-    <button class="btn block" onclick="backupData()">Download Backup (JSON)</button>
-    <br><br>
-    <label>Restore from Backup</label>
-    <input type="file" accept="application/json" id="restoreInput">
-  </div>
-  <div class="card">
-    <p class="meta">Three Brothers Guest House &amp; Cold Drinks &middot; Mazimbu, Morogoro, Tanzania</p>
-    <p class="meta">Built by LERO Systems / Consulting</p>
+  <div class="card"><b>2. Daily Savings &amp; Float Split</b><div class="grid3" style="text-align:center;margin-top:8px;">
+    <div style="background:#EBF2F8;padding:8px;border-radius:8px;"><small>SAVE (${DB.savePct}%)</small><br><b>TZS ${save.toLocaleString()}</b></div>
+    <div style="background:#FDF3E7;padding:8px;border-radius:8px;"><small>RESTOCK</small><br><b>TZS ${rsv.toLocaleString()}</b></div>
+    <div style="background:#f3f4f6;padding:8px;border-radius:8px;"><small>OPS FLOAT</small><br><b>TZS ${flt.toLocaleString()}</b></div>
+  </div></div>
+  <div class="card"><b>3. Lipa Namba &amp; Staff Oversight</b><p style="font-size:13px;margin:4px 0;">Staff (+255 717 238 156) &rarr; Madam (+255 764 161 683)</p>
+    <div class="grid2" style="margin-bottom:8px;"><input id="inLipa" value="${DB.lipa}"><input id="inPct" type="number" value="${DB.savePct}"></div>
+    <button class="btn block" style="margin-bottom:8px;" onclick="saveCfg()">Save Lipa Namba &amp; Target</button>
+    <a class="btn gold block" href="https://wa.me/255764161683?text=${encodeURIComponent('THREE BROTHERS MAZIMBU AUDIT ('+td+')\nRooms: '+occ+'/11 | Lipa: '+DB.lipa+'\nIncome: TZS '+inc.toLocaleString()+' | Save: TZS '+save.toLocaleString()+'\nOrder:\n'+list)}">📤 Send Shift Audit to Madam (+255 764 161 683)</a>
   </div>`;
 }
-async function backupData(){
-  const all={};
-  for(const s of STORES) all[s]=await dbGetAll(s);
-  const blob=new Blob([JSON.stringify(all,null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`ThreeBrothers_backup_${todayISO()}.json`; a.click();
+function viewGuest(){
+  return `<div class="card" style="background:#0F2942;color:#FAF8F5;"><span style="color:#E6A15C;font-size:11px;font-weight:700;">MAZIMBU · CLOSE TO IPO IPO · MOROGORO</span><h2 style="margin:6px 0;">Three Brothers Guest House &amp; Cold Drinks</h2><p style="font-size:14px;color:#dce6f0;">Clean, quiet rooms near Sokoine University (SUA) &amp; Ipo Ipo, plus chilled alcohol-free sodas, water &amp; juices.</p><a class="btn gold block" href="https://wa.me/255717238156?text=Habari%20Three%20Brothers%20Guest%20House%20Mazimbu%2C%20I%20would%20like%20to%20book%20a%20room.">📲 Book via WhatsApp (+255 717 238 156)</a></div>
+  <div class="card"><b>Standard Rooms (2,3,5,7,22,23):</b> TZS 15,000/night<br><br><b>Deluxe Rooms (4,6,8,9,21):</b> TZS 20,000/night<br><br><b>Front Desk:</b> <a href="tel:+255717238156">+255 717 238 156</a></div>`;
 }
-document.addEventListener('change',async(e)=>{
-  if(e.target && e.target.id==='restoreInput'){
-    const file=e.target.files[0]; if(!file) return;
-    const text=await file.text(); const data=JSON.parse(text);
-    for(const s of STORES){ if(data[s]) for(const item of data[s]) await dbPut(s,item); }
-    await loadAll(); toast('Data restored'); render();
-  }
-});
-
-/* ===================== CALCULATOR ===================== */
-let calcExpr='';
-function renderCalc(){
-  const keys=['7','8','9','÷','4','5','6','×','1','2','3','-','0','.','C','+','='];
-  document.getElementById('calcRoot').innerHTML=`<div class="disp" id="calcDisp">0</div>
-    <div class="keys">
-      ${keys.map(k=>`<button class="${'+-×÷'.includes(k)?'op':''} ${k==='='?'eq':''}" onclick="calcPress('${k}')">${k}</button>`).join('')}
-    </div>
-    <button class="btn ghost block" style="margin-top:10px" onclick="document.getElementById('calcWrap').classList.remove('open')">Close</button>`;
-}
-function calcPress(k){
-  if(k==='C'){ calcExpr=''; }
-  else if(k==='='){ try{ calcExpr=String(eval(calcExpr.replace(/×/g,'*').replace(/÷/g,'/'))); }catch(e){ calcExpr='Error'; } }
-  else calcExpr+=k;
-  document.getElementById('calcDisp').textContent=calcExpr||'0';
-}
-document.getElementById('calcFab').addEventListener('click',()=>{ renderCalc(); document.getElementById('calcWrap').classList.add('open'); });
-document.getElementById('calcWrap').addEventListener('click',(e)=>{ if(e.target.id==='calcWrap') e.currentTarget.classList.remove('open'); });
-
-
-function getLipaNumber(){ return localStorage.getItem('tb_lipa_number') || 'Enter Current Lipa Namba'; }
-function getSavingsTarget(){ return Number(localStorage.getItem('tb_savings_pct') || 35); }
-function saveProprietorCfg(){
-  const ln = document.getElementById('cfgLipa').value.trim();
-  const sp = Number(document.getElementById('cfgSavePct').value || 35);
-  if(ln) localStorage.setItem('tb_lipa_number', ln);
-  localStorage.setItem('tb_savings_pct', String(Math.max(5, Math.min(80, sp))));
-  render();
-}
-function speakBriefing(txt){
-  if(!('speechSynthesis' in window)){ alert('Voice readout not supported on this browser.'); return; }
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-GB'; u.rate = 0.94;
-  window.speechSynthesis.speak(u);
-}
-function renderAdvisor(){
-  const td = new Date().toISOString().slice(0,10);
-  const gr = state.rooms.filter(r=>!r.isStaff);
-  const occ = gr.filter(r=>r.status==='occupied').length, vac = gr.length - occ;
-  const inc = state.income.filter(x=>(x.date||'').startsWith(td)).reduce((s,x)=>s+Number(x.amount||0),0);
-  const exp = state.expenses.filter(x=>(x.date||'').startsWith(td)).reduce((s,x)=>s+Number(x.amount||0),0);
-  const net = Math.max(0, inc - exp), sp = getSavingsTarget();
-  const save = Math.round(net*(sp/100)), rsv = Math.round(net*0.40), flt = Math.max(0, net-save-rsv);
-  const low = state.inventory.map(it=>{
-    const q=Number(it.qty||0), m=Number(it.min||10), par=Math.ceil(m*1.6);
-    const buy = q<=m ? Math.max(1, par-q) : 0;
-    return {...it, q, m, par, buy, est: buy*Number(it.cost||0)};
-  }).filter(x=>x.buy>0);
-  const tot = low.reduce((s,x)=>s+x.est,0), lipa = getLipaNumber();
-  const brief = `Good day Madam Proprietor. Three Brothers Guest House Mazimbu has ${occ} of ${gr.length} guest rooms occupied, with ${vac} rooms ready. Today revenue is ${inc.toLocaleString()} shillings. Recommended savings transfer is ${save.toLocaleString()} shillings. ${low.length ? low.length + " items need restocking today, estimated at " + tot.toLocaleString() + " shillings." : "All cold drinks and room supplies are well stocked."}`;
-  const lines = low.length ? low.map(i=>`- ${i.name}: Buy ${i.buy} ${i.unit||"units"} (Stock: ${i.q}, Est: TZS ${i.est.toLocaleString()})`).join("\n") : "- All cold drinks and room supplies are stocked.";
-  const waAudit = encodeURIComponent(`THREE BROTHERS GUEST HOUSE (Mazimbu, Morogoro)\nShift Audit: ${td}\nRooms: ${occ}/${gr.length} | Lipa: ${lipa}\nIncome: TZS ${inc.toLocaleString()} | Exp: TZS ${exp.toLocaleString()}\nTarget Save (${sp}%): TZS ${save.toLocaleString()}\nRestock Est: TZS ${tot.toLocaleString()}\nOrder:\n${lines}`);
-  const waSup = encodeURIComponent(`Habari, Three Brothers Guest House (Mazimbu, near Ipo Ipo, Morogoro) order:\n${lines}`);
-  return `<div style="font-size:15.5px;line-height:1.5;">
-  <div class="card" style="background:#0F2942;color:#FAF8F5;padding:15px;border-radius:14px;margin-bottom:12px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span style="font-size:11px;letter-spacing:1px;color:#E6A15C;font-weight:700;">2027 EXECUTIVE BRIEFING</span>
-      <button class="btn" style="background:#C87D32;color:#0F2942;font-weight:700;padding:6px 11px;font-size:13px;" onclick="speakBriefing('${brief.replace(/'/g,"")}')">🔊 Listen</button>
-    </div>
-    <h2 style="font-size:18px;margin:6px 0;color:#fff;">Mazimbu, Morogoro · Near Ipo Ipo</h2>
-    <p style="margin:0;color:#e6ede8;font-size:14.5px;">${brief}</p>
-  </div>
-  <div class="card" style="padding:14px;margin-bottom:12px;">
-    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">1. What to Purchase Today</h2><b style="color:#0F2942;">TZS ${tot.toLocaleString()}</b></div>
-    ${low.length===0 ? '<p style="color:#0F2942;font-weight:600;">✓ All cold drinks &amp; supplies stocked.</p>' : low.map(i=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;"><div><b>${i.name}</b><br><small>Stock: ${i.q} ${i.unit||''} (Target: ${i.par})</small></div><div style="text-align:right;"><b style="color:#8a5a00;">Buy +${i.buy}</b><br><small>~TZS ${i.est.toLocaleString()}</small></div></div>`).join('')}
-    <a class="btn block" style="margin-top:10px;background:#0F2942;color:#fff;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/?text=${waSup}">📲 Send Purchase List (WhatsApp)</a>
-  </div>
-  <div class="card" style="padding:14px;margin-bottom:12px;">
-    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">2. Daily Savings &amp; Float Split</h2></div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;">
-      <div style="background:#EBF2F8;padding:8px;border-radius:8px;"><small>SAVE (${sp}%)</small><br><b>TZS ${save.toLocaleString()}</b></div>
-      <div style="background:#FDF3E7;padding:8px;border-radius:8px;"><small>RESTOCK (40%)</small><br><b>TZS ${rsv.toLocaleString()}</b></div>
-      <div style="background:#f3f4f6;padding:8px;border-radius:8px;"><small>OPS FLOAT</small><br><b>TZS ${flt.toLocaleString()}</b></div>
-    </div>
-  </div>
-  <div class="card" style="padding:14px;margin-bottom:12px;">
-    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">3. Lipa Namba &amp; Staff Oversight</h2></div>
-    <p style="font-size:13.5px;margin-top:0;">Staff Phone: <b>+255 717 238 156</b> &rarr; Proprietor: <b>+255 764 161 683</b></p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      <input id="cfgLipa" value="${lipa}" placeholder="Current Lipa Namba" style="padding:8px;border:1px solid #ccc;border-radius:8px;">
-      <input id="cfgSavePct" type="number" value="${sp}" min="5" max="80" style="padding:8px;border:1px solid #ccc;border-radius:8px;">
-    </div>
-    <button class="btn ghost block" onclick="saveProprietorCfg()" style="margin-bottom:8px;">Save Lipa Namba &amp; Target</button>
-    <a class="btn block" style="background:#C87D32;color:#0F2942;font-weight:700;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/255764161683?text=${waAudit}">📤 Send Shift Audit to Madam (+255 764 161 683)</a>
-  </div>
-  <div class="card" style="padding:14px;margin-bottom:12px;">
-    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">4. Executive Tech Playbook (Zero Stress)</h2></div>
-    <ul style="padding-left:18px;margin:4px 0;font-size:14px;">
-      <li><b>Real-Time Lipa Alerts:</b> Install PIN-locked <i>SMS Forwarder</i> on staff phone (<b>+255 717 238 156</b>) to auto-forward every <code>TZS</code> / <code>Umepokea</code> payment SMS to <b>+255 764 161 683</b> immediately.</li>
-      <li><b>Laminated Room &amp; Fridge Cards:</b> Display current Lipa Namba in Rooms 2–9 &amp; 21–23 so guests pay directly and show attendants the confirmation SMS.</li>
-      <li><b>24-Bottle Crate Control:</b> Issue cold drinks by full crate (24 bottles) at morning shift; at 8 PM, <i>Empties + Unsold + Lipa/Cash</i> must equal 24.</li>
-    </ul>
-  </div>
-  </div>`;
-}
-
-/* ===================== MAIN RENDER ===================== */
 function render(){
-  const el=document.getElementById('view');
-  const map={ dashboard:renderDashboard, rooms:renderRooms, bookings:renderBookings, money:renderMoney,
-    restaurant:renderRestaurant, inventory:renderInventory, staff:renderStaff, reports:renderReports,
-    scan:renderScan, advisor:renderAdvisor, settings:renderSettings, more:renderDashboard };
-  el.innerHTML=(map[state.view]||renderDashboard)();
+  document.getElementById('clockLbl').textContent=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short'});
+  const m={rooms:viewRooms,drinks:viewDrinks,money:viewMoney,advisor:viewAdvisor,guest:viewGuest};
+  document.getElementById('app').innerHTML=(m[TAB]||viewRooms)();
 }
+render();
 
-function checkPin(){
-  const v=(document.getElementById('pinInput').value||'').trim();
-  if(v==='2027'){ localStorage.setItem('tb_unlocked','1'); document.getElementById('pinGate').classList.add('unlocked'); }
-  else { document.getElementById('pinErr').textContent='Incorrect PIN. Try again.'; }
-}
-if(localStorage.getItem('tb_unlocked')==='1'){ document.addEventListener('DOMContentLoaded',()=>{ const g=document.getElementById('pinGate'); if(g) g.classList.add('unlocked'); }); }
-
-/* ===================== INIT ===================== */
-(async function init(){
-  document.getElementById('todayLbl').textContent=new Date().toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
-  DB=await openDB();
-  await seedIfEmpty();
-  await loadAll();
-  setView('dashboard');
-  if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); if(window.caches){ caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))); } }
-  setTimeout(()=>{ document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(),400); },0);
-})();
-</script>
-</body>
-</html>
+</script></body></html>
