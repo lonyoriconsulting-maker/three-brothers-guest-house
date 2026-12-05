@@ -1001,7 +1001,7 @@ if(localStorage.getItem('tb_unlocked')==='1'){ document.addEventListener('DOMCon
   await seedIfEmpty();
   await loadAll();
   setView('dashboard');
-  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
+  if('serviceWorker' in navigator){ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())); if(window.caches){ caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))); } }
   setTimeout(()=>{ document.getElementById('splash').style.opacity='0'; setTimeout(()=>document.getElementById('splash').remove(),400); },600);
 })();
 </script>
