@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Three Brothers Guest House</title>
-<meta name="theme-color" content="#16382C">
+<meta name="theme-color" content="#0F2942">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <style>
 :root{
-  --green:#16382C; --green2:#1F4B3A; --gold:#C9962C; --gold2:#E4B15A;
-  --cream:#FBF7EE; --sage:#EEF1E7; --ink:#22281F; --clay:#B5542A; --ok:#3C6E47;
+  --green:#0F2942; --green2:#1F4B3A; --gold:#C87D32; --gold2:#E6A15C;
+  --cream:#FAF8F5; --sage:#EEF1E7; --ink:#22281F; --clay:#B5542A; --ok:#3C6E47;
   --line:#DCD5C4;
   --font-d: Georgia,'Iowan Old Style','Palatino Linotype',serif;
   --font-b: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
@@ -104,36 +104,36 @@ small.hint{display:block;color:#8a8f80;font-size:11px;margin-top:4px}
 </style>
 <style>
 nav#bottomnav button{opacity:1 !important;transition:none !important;-webkit-tap-highlight-color:transparent;}
-nav#bottomnav button:active,nav#bottomnav button:focus,nav#bottomnav button:hover{opacity:1 !important;color:#E4B15A !important;}
+nav#bottomnav button:active,nav#bottomnav button:focus,nav#bottomnav button:hover{opacity:1 !important;color:#E6A15C !important;}
 nav#bottomnav svg{opacity:1 !important;stroke:currentColor !important;flex-shrink:0;}
 </style><style>
 nav#bottomnav button, nav#bottomnav button svg, .fab, .calcFab, button, a.btn {
   opacity: 1 !important; -webkit-tap-highlight-color: transparent !important;
 }
 nav#bottomnav svg { stroke-width: 2.2 !important; flex-shrink: 0; }
-#pinGate { position:fixed; inset:0; background:#16382C; color:#FBF7EE; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
+#pinGate { position:fixed; inset:0; background:#0F2942; color:#FAF8F5; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; }
 #pinGate.unlocked { display:none !important; }
 </style></head>
 <body>
 <div id="pinGate">
-  <div style="max-width:340px;width:100%;background:#1e493a;padding:24px;border-radius:16px;text-align:center;border:1px solid #C9962C;">
-    <div style="font-size:11px;letter-spacing:1.2px;color:#E4B15A;font-weight:700;">PRIVATE OPERATIONS PORTAL</div>
+  <div style="max-width:340px;width:100%;background:#173A5C;padding:24px;border-radius:16px;text-align:center;border:1px solid #C87D32;">
+    <div style="font-size:11px;letter-spacing:1.2px;color:#E6A15C;font-weight:700;">PRIVATE OPERATIONS PORTAL</div>
     <h2 style="margin:8px 0 4px;font-size:20px;color:#fff;">Three Brothers Guest House</h2>
     <p style="font-size:13.5px;color:#d6e2dc;margin:0 0 16px;">Mazimbu, Morogoro · Authorized Access Only</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" style="width:100%;padding:12px;font-size:18px;text-align:center;border-radius:10px;border:1px solid #C9962C;margin-bottom:12px;">
-    <button onclick="checkPin()" style="width:100%;padding:12px;background:#C9962C;color:#16382C;font-weight:800;border:none;border-radius:10px;font-size:15px;">Unlock System</button>
+    <input id="pinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter PIN" style="width:100%;padding:12px;font-size:18px;text-align:center;border-radius:10px;border:1px solid #C87D32;margin-bottom:12px;">
+    <button onclick="checkPin()" style="width:100%;padding:12px;background:#C87D32;color:#0F2942;font-weight:800;border:none;border-radius:10px;font-size:15px;">Unlock System</button>
     <p id="pinErr" style="color:#ffb4a2;font-size:13px;margin:10px 0 0;"></p>
   </div>
 </div>
 
 <div id="splash">
-  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#16382C"/><polygon points="256,120 356,260 156,260" fill="#C9962C"/><polygon points="150,180 230,300 70,300" fill="#E4B15A" opacity="0.92"/><polygon points="362,180 442,300 282,300" fill="#E4B15A" opacity="0.92"/><rect x="120" y="300" width="272" height="96" rx="10" fill="#FBF7EE"/><rect x="230" y="330" width="52" height="66" rx="4" fill="#16382C"/></svg>
+  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0F2942"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C87D32" stroke-width="10" opacity="0.5"/><polygon points="256,96 364,232 148,232" fill="#C87D32"/><polygon points="148,162 232,268 64,268" fill="#E6A15C" opacity="0.92"/><polygon points="364,162 448,268 280,268" fill="#E6A15C" opacity="0.92"/><rect x="116" y="274" width="280" height="122" rx="14" fill="#FAF8F5"/><path d="M226,396 v-66 a30,30 0 0 1 60,0 v66 z" fill="#0F2942"/></svg>
   <div class="tag">Three Brothers Guest House</div>
   <div class="sub">Mazimbu, Morogoro &middot; loading&hellip;</div>
 </div>
 
 <header>
-  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="#16382C"/><polygon points="256,120 356,260 156,260" fill="#C9962C"/><polygon points="150,180 230,300 70,300" fill="#E4B15A" opacity="0.92"/><polygon points="362,180 442,300 282,300" fill="#E4B15A" opacity="0.92"/><rect x="120" y="300" width="272" height="96" rx="10" fill="#FBF7EE"/><rect x="230" y="330" width="52" height="66" rx="4" fill="#16382C"/></svg>
+  <svg viewBox="0 0 512 512"><rect width="512" height="512" rx="108" fill="#0F2942"/><rect x="24" y="24" width="464" height="464" rx="88" fill="none" stroke="#C87D32" stroke-width="10" opacity="0.5"/><polygon points="256,96 364,232 148,232" fill="#C87D32"/><polygon points="148,162 232,268 64,268" fill="#E6A15C" opacity="0.92"/><polygon points="364,162 448,268 280,268" fill="#E6A15C" opacity="0.92"/><rect x="116" y="274" width="280" height="122" rx="14" fill="#FAF8F5"/><path d="M226,396 v-66 a30,30 0 0 1 60,0 v66 z" fill="#0F2942"/></svg>
   <div class="htxt"><b>Three Brothers</b><span>Guest House &amp; Cold Drinks &middot; Mazimbu, Morogoro</span></div>
   <div class="today" id="todayLbl"></div>
 </header>
@@ -896,24 +896,24 @@ function renderAdvisor(){
   const waAudit = encodeURIComponent(`THREE BROTHERS GUEST HOUSE (Mazimbu, Morogoro)\nShift Audit: ${td}\nRooms: ${occ}/${gr.length} | Lipa: ${lipa}\nIncome: TZS ${inc.toLocaleString()} | Exp: TZS ${exp.toLocaleString()}\nTarget Save (${sp}%): TZS ${save.toLocaleString()}\nRestock Est: TZS ${tot.toLocaleString()}\nOrder:\n${lines}`);
   const waSup = encodeURIComponent(`Habari, Three Brothers Guest House (Mazimbu, near Ipo Ipo, Morogoro) order:\n${lines}`);
   return `<div style="font-size:15.5px;line-height:1.5;">
-  <div class="card" style="background:#16382C;color:#FBF7EE;padding:15px;border-radius:14px;margin-bottom:12px;">
+  <div class="card" style="background:#0F2942;color:#FAF8F5;padding:15px;border-radius:14px;margin-bottom:12px;">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-      <span style="font-size:11px;letter-spacing:1px;color:#E4B15A;font-weight:700;">2027 EXECUTIVE BRIEFING</span>
-      <button class="btn" style="background:#C9962C;color:#16382C;font-weight:700;padding:6px 11px;font-size:13px;" onclick="speakBriefing('${brief.replace(/'/g,"")}')">🔊 Listen</button>
+      <span style="font-size:11px;letter-spacing:1px;color:#E6A15C;font-weight:700;">2027 EXECUTIVE BRIEFING</span>
+      <button class="btn" style="background:#C87D32;color:#0F2942;font-weight:700;padding:6px 11px;font-size:13px;" onclick="speakBriefing('${brief.replace(/'/g,"")}')">🔊 Listen</button>
     </div>
     <h2 style="font-size:18px;margin:6px 0;color:#fff;">Mazimbu, Morogoro · Near Ipo Ipo</h2>
     <p style="margin:0;color:#e6ede8;font-size:14.5px;">${brief}</p>
   </div>
   <div class="card" style="padding:14px;margin-bottom:12px;">
-    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">1. What to Purchase Today</h2><b style="color:#16382C;">TZS ${tot.toLocaleString()}</b></div>
-    ${low.length===0 ? '<p style="color:#16382C;font-weight:600;">✓ All cold drinks &amp; supplies stocked.</p>' : low.map(i=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;"><div><b>${i.name}</b><br><small>Stock: ${i.q} ${i.unit||''} (Target: ${i.par})</small></div><div style="text-align:right;"><b style="color:#8a5a00;">Buy +${i.buy}</b><br><small>~TZS ${i.est.toLocaleString()}</small></div></div>`).join('')}
-    <a class="btn block" style="margin-top:10px;background:#16382C;color:#fff;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/?text=${waSup}">📲 Send Purchase List (WhatsApp)</a>
+    <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">1. What to Purchase Today</h2><b style="color:#0F2942;">TZS ${tot.toLocaleString()}</b></div>
+    ${low.length===0 ? '<p style="color:#0F2942;font-weight:600;">✓ All cold drinks &amp; supplies stocked.</p>' : low.map(i=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;"><div><b>${i.name}</b><br><small>Stock: ${i.q} ${i.unit||''} (Target: ${i.par})</small></div><div style="text-align:right;"><b style="color:#8a5a00;">Buy +${i.buy}</b><br><small>~TZS ${i.est.toLocaleString()}</small></div></div>`).join('')}
+    <a class="btn block" style="margin-top:10px;background:#0F2942;color:#fff;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/?text=${waSup}">📲 Send Purchase List (WhatsApp)</a>
   </div>
   <div class="card" style="padding:14px;margin-bottom:12px;">
     <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">2. Daily Savings &amp; Float Split</h2></div>
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;">
-      <div style="background:#eef6f1;padding:8px;border-radius:8px;"><small>SAVE (${sp}%)</small><br><b>TZS ${save.toLocaleString()}</b></div>
-      <div style="background:#fdf6e7;padding:8px;border-radius:8px;"><small>RESTOCK (40%)</small><br><b>TZS ${rsv.toLocaleString()}</b></div>
+      <div style="background:#EBF2F8;padding:8px;border-radius:8px;"><small>SAVE (${sp}%)</small><br><b>TZS ${save.toLocaleString()}</b></div>
+      <div style="background:#FDF3E7;padding:8px;border-radius:8px;"><small>RESTOCK (40%)</small><br><b>TZS ${rsv.toLocaleString()}</b></div>
       <div style="background:#f3f4f6;padding:8px;border-radius:8px;"><small>OPS FLOAT</small><br><b>TZS ${flt.toLocaleString()}</b></div>
     </div>
   </div>
@@ -925,7 +925,7 @@ function renderAdvisor(){
       <input id="cfgSavePct" type="number" value="${sp}" min="5" max="80" style="padding:8px;border:1px solid #ccc;border-radius:8px;">
     </div>
     <button class="btn ghost block" onclick="saveProprietorCfg()" style="margin-bottom:8px;">Save Lipa Namba &amp; Target</button>
-    <a class="btn block" style="background:#C9962C;color:#16382C;font-weight:700;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/255764161683?text=${waAudit}">📤 Send Shift Audit to Madam (+255 764 161 683)</a>
+    <a class="btn block" style="background:#C87D32;color:#0F2942;font-weight:700;text-align:center;display:block;text-decoration:none;padding:10px;" href="https://wa.me/255764161683?text=${waAudit}">📤 Send Shift Audit to Madam (+255 764 161 683)</a>
   </div>
   <div class="card" style="padding:14px;margin-bottom:12px;">
     <div class="section-title" style="margin-top:0;"><h2 style="font-size:16.5px;">4. Executive Tech Playbook (Zero Stress)</h2></div>
